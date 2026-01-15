@@ -1,0 +1,52 @@
+@Metadata.layer: #CORE
+@UI: { 
+    headerInfo: { 
+        typeName: 'Rule',
+        typeNamePlural: 'Rules'}
+}
+annotate entity ZCJS_C_CSR_RXS
+    with 
+{
+
+@UI.facet: [{ 
+    label: 'Rule',
+    id: 'HeaderData',
+    purpose: #STANDARD,
+    type: #FIELDGROUP_REFERENCE,
+    position: 10,
+    targetQualifier: 'HeaderData' },
+    { 
+    label: 'General Data',
+    id: 'GeneralData',
+    purpose: #STANDARD,
+    type: #FIELDGROUP_REFERENCE,
+    position: 20,
+    targetQualifier: 'GeneralData'}
+    ]
+    
+    @EndUserText.label: 'Rule'
+    @UI.lineItem: [{ position: 30, importance: #HIGH }]
+    @UI.fieldGroup: [{ position: 30, qualifier: 'HeaderData' }]
+    RuleID;
+    
+    @EndUserText.label: 'Active'
+    @UI.lineItem: [{ position: 40, importance: #HIGH }]
+    @UI.fieldGroup: [{ position: 40, qualifier: 'GeneralData' }]
+    active;
+
+    @EndUserText.label: 'Rule is Active'
+    @UI.lineItem: [{ position: 60, importance: #HIGH }]
+    @UI.fieldGroup: [{ position: 60, qualifier: 'GeneralData' }]
+    RuleActive;
+    
+    @EndUserText.label: 'Reference Number'
+    @UI.lineItem: [{ label: 'Ref. #', position: 70, importance: #HIGH, cssDefault.width: '5rem' }]
+    RuleRef;
+            
+    @UI.hidden: true
+    RuleUUID;
+    
+    @UI.hidden: true
+    LocalLastChangedAt;
+    
+}

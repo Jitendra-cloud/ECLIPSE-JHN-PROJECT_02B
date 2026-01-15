@@ -1,0 +1,9 @@
+CLASS zbp_cjs_i_csr_scen DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zcjs_i_csr_scen.
+protected section.
+private section.
+ENDCLASS.
+
+
+
+CLASS ZBP_CJS_I_CSR_SCEN IMPLEMENTATION.
+ENDCLASS.

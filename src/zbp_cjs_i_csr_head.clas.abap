@@ -1,0 +1,9 @@
+CLASS zbp_cjs_i_csr_head DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zcjs_i_csr_head.
+protected section.
+private section.
+ENDCLASS.
+
+
+
+CLASS ZBP_CJS_I_CSR_HEAD IMPLEMENTATION.
+ENDCLASS.

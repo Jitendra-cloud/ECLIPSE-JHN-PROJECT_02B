@@ -1,0 +1,12 @@
+projection;
+strict ( 1 );
+
+define behavior for ZCJS_C_CSR_CPIT2 alias CSR_Cockpit2
+{
+
+  use action CreateRequest;
+  use action GenerateRequest;
+  use action SimulateChange;
+  use action MassChange;
+  use action ClearResults;
+}

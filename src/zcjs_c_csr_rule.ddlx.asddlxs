@@ -1,0 +1,198 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+typeName: 'Part Status Change Rule' ,
+typeNamePlural: 'Part Status Change Rules',
+typeImageUrl: #(RuleIcon),
+title.value: 'DescriptionS'
+}
+annotate entity ZCJS_C_CSR_RULE with
+{
+  @UI.facet: [
+  {
+  label: 'Part Status Change Rule',
+  id: 'HeaderData',
+  purpose: #HEADER,
+  type: #FIELDGROUP_REFERENCE,
+  position: 10 ,
+  targetQualifier: 'HeaderData'
+  },{
+  label: 'General Data',
+  id: 'EditableData',
+  purpose: #STANDARD,
+  type: #FIELDGROUP_REFERENCE,
+  position: 20,
+  targetQualifier: 'GeneralData'
+  },{
+  label: 'Custom Messages',
+  id: 'CustomMessages',
+  purpose: #STANDARD,
+  type: #LINEITEM_REFERENCE,
+  position: 25,
+  targetElement: '_CSR_CustomMsg'
+  },{
+  label: 'Documentation',
+  id: 'DocumData',
+  purpose: #STANDARD,
+  type: #FIELDGROUP_REFERENCE,
+  position: 30,
+  targetQualifier: 'DocumData'
+  },{
+  label: 'Configuration',
+  id: 'ScenData',
+  purpose: #STANDARD,
+  type: #LINEITEM_REFERENCE,
+  position: 40,
+  targetElement: '_ScenarioX'
+  },{
+  label: 'Change Control',
+  id: 'ChangeControl',
+  purpose: #STANDARD,
+  type: #FIELDGROUP_REFERENCE,
+  position: 100 ,
+  targetQualifier: 'ChangeControl'
+  } ]
+
+
+  @EndUserText.label: 'Rule'
+  @EndUserText.quickInfo: 'Rule'
+  @UI.selectionField: [{ position: 10 }]
+  @UI.lineItem: [ { position: 10 , importance: #HIGH } ]
+  @UI.fieldGroup: [{ position: 10, qualifier: 'HeaderData' }]
+  RuleID;
+
+  @EndUserText.label: 'Rule Description'
+  DescriptionS;
+
+
+  @EndUserText.label: 'Rule Type'
+  @UI.selectionField: [{ position: 25 }]
+  @UI.lineItem: [ { position: 25 , importance: #MEDIUM, cssDefault:{width: '8rem'} } ]
+  @UI.fieldGroup: [{ position: 25, qualifier: 'HeaderData' }]
+  @Consumption.valueHelpDefinition: [ { entity: { name: 'ZCJS_R_CSR_RULETYPE_VH', element: 'RuleTypeID' } }]
+  RuleType;
+
+  @EndUserText.label: 'Rule Type Description'
+  @UI.selectionField: [{ exclude: true }]
+  @UI.lineItem: [{ exclude: true }]
+  RuleTypeText;
+
+
+  @EndUserText.label: 'Custom Logic'
+  @UI.selectionField: [{ exclude: true }]
+  @UI.lineItem: [{ exclude: true }]
+  @UI.fieldGroup: [{ position: 30, qualifier: 'GeneralData' }]
+  @Consumption.valueHelpDefinition: [ { entity: { name: 'ZCJS_R_CSR_RULE_CLASS_VH', element: 'ClassName' } }]
+  ClassName;
+
+  @EndUserText.label: 'Class Description'
+  @UI.selectionField: [{ exclude: true }]
+  @UI.lineItem: [{ exclude: true }]
+  ClassDescription;
+
+  @EndUserText.label: 'Reference Number'
+  @EndUserText.quickInfo: 'Reference Number (as per Excel file)'
+  @UI.selectionField: [{ position: 40 }]
+  @UI.lineItem: [ { label: 'Ref. #', position: 15 , importance: #MEDIUM, cssDefault:{width: '5rem' } } ]
+  @UI.fieldGroup: [{ position: 15, qualifier: 'GeneralData' }]
+  RuleRef;
+
+  @EndUserText.label: 'Active'
+  @UI.selectionField: [{ position: 50 }]
+  @UI.lineItem: [ { position: 50 , importance: #MEDIUM } ]
+  @UI.fieldGroup: [{ position: 50, qualifier: 'GeneralData' }]
+  Active;
+
+
+  @EndUserText.label: 'Success message'
+  @EndUserText.quickInfo: 'Message when rule is fulfilled'
+  @UI.selectionField: [{ exclude: true }]
+  @UI.lineItem: [{ exclude: true }]
+  @UI.fieldGroup: [{ position: 60, qualifier: 'GeneralData' }]
+  @Consumption.valueHelpDefinition: [ { entity: { name: 'ZCJS_R_CSR_RULE_MSG_VH', element: 'MsgNumber' } }]
+  MessageTrue;
+
+  @EndUserText.label: 'Error message'
+  @EndUserText.quickInfo: 'Message when rule is not fulfilled'
+  @UI.selectionField: [{ exclude: true }]
+  @UI.lineItem: [{ exclude: true }]
+  @UI.fieldGroup: [{ position: 70, qualifier: 'GeneralData' }]
+  @Consumption.valueHelpDefinition: [ { entity: { name: 'ZCJS_R_CSR_RULE_MSG_VH', element: 'MsgNumber' } }]
+  MessageFalse;
+
+
+
+  @EndUserText.label: 'Long Description'
+  @UI.selectionField: [{ exclude: true }]
+  @UI.lineItem: [{ exclude: true }]
+  @UI.fieldGroup: [{ position: 80, qualifier: 'DocumData' }]
+  @UI.multiLineText: true
+  DescriptionL;
+
+  @EndUserText.label: 'Query Overview'
+  @UI.selectionField: [{ exclude: true }]
+  @UI.lineItem: [{ exclude: true }]
+  @UI.fieldGroup: [{ position: 90, qualifier: 'DocumData' }]
+  @UI.multiLineText: true
+  QueryOverview;
+
+  @EndUserText.label: 'Additional Comments'
+  @UI.selectionField: [{ exclude: true }]
+  @UI.lineItem: [{ exclude: true }]
+  @UI.fieldGroup: [{ position: 100, qualifier: 'DocumData' }]
+  @UI.multiLineText: true
+  Comments;
+
+  @EndUserText.label: 'Fulfillment Criteria'
+  @UI.lineItem: [ { position: 100 , importance: #LOW } ]
+  @UI.fieldGroup: [{ position: 100, qualifier: 'DocumData' }]
+  @UI.multiLineText: true
+  RuleCheck;
+
+  @EndUserText.label: 'Icon'
+  @UI.selectionField: [{ exclude: true }]
+  @UI.lineItem: [{ exclude: true }]
+  RuleIcon;
+
+
+  @UI.hidden: true
+  @EndUserText.label: 'Message True(text)'
+  MsgTrueText;
+  @UI.hidden: true
+  @EndUserText.label: 'Message False(text)'
+  MsgFalseText;
+
+  @UI.hidden: true
+  ID;
+
+
+
+  @EndUserText.label: 'Created by'
+  @UI.selectionField: [{ exclude: true }]
+  @UI.lineItem: [{ exclude: true }]
+  @UI.fieldGroup: [{ position: 200, qualifier: 'ChangeControl' }]
+  @Consumption.valueHelpDefinition: [{ entity: {name: 'ZCJS_R_USER_NAME_VH' , element: 'UserID' } } ]
+  LocalCreatedBy;
+  @EndUserText.label: 'Created at'
+  @UI.selectionField: [{ exclude: true }]
+  @UI.lineItem: [{ exclude: true }]
+  @UI.fieldGroup: [{ position: 210, qualifier: 'ChangeControl' }]
+  LocalCreatedAt;
+  @EndUserText.label: 'Last changed by'
+  @UI.selectionField: [{ exclude: true }]
+  @UI.lineItem: [{ exclude: true }]
+  @UI.fieldGroup: [{ position: 220, qualifier: 'ChangeControl' }]
+  @Consumption.valueHelpDefinition: [{ entity: {name: 'ZCJS_R_USER_NAME_VH' , element: 'UserID' } } ]
+  LocalLastChangedBy;
+  @EndUserText.label: 'Last changed at'
+  @UI.selectionField: [{ exclude: true }]
+  @UI.lineItem: [{ exclude: true }]
+  @UI.fieldGroup: [{ position: 230, qualifier: 'ChangeControl' }]
+  LocalLastChangedAt;
+  @UI.hidden: true
+  @EndUserText.label: 'Created by Name'
+  LocalCreatedByU;
+  @UI.hidden: true
+  @EndUserText.label: 'Last changed by Name'
+  LocalLastChangedByU;
+
+}

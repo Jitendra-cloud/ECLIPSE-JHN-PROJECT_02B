@@ -1,0 +1,49 @@
+@Metadata.layer: #CORE
+@UI: {
+headerInfo: {
+typeName: 'Recipient',
+typeNamePlural: 'Recipients'
+}
+}
+annotate entity ZCJS_C_CSR_NOT_I with
+{
+  @UI.facet: [ {
+  id: 'idIdentification',
+  type: #IDENTIFICATION_REFERENCE,
+  label: 'CSR_NotifRecipient',
+  position: 10
+  } ]
+
+  @UI.hidden: true
+  ID;
+
+  @UI.hidden: true
+  Notiftype;
+
+  @EndUserText.label: 'Type'
+  @UI.lineItem: [ {
+  position: 20 ,
+  importance: #MEDIUM , cssDefault:{width: '4rem'}
+  } ]
+  @UI.identification: [ {
+  position: 20
+  } ]
+  Recipienttype;
+
+  @UI.hidden: true
+  LogItem;
+
+  @UI.lineItem: [ {
+  position: 40 ,
+  importance: #MEDIUM,
+  label: '', cssDefault:{width: '30rem'}
+  } ]
+  @UI.identification: [ {
+  position: 40 ,
+  label: ''
+  } ]
+  Recipientaddr;
+
+  @UI.hidden: true
+  LocalLastChangedAt;
+}

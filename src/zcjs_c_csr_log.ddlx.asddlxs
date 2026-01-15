@@ -1,0 +1,127 @@
+@Metadata.layer: #CORE
+@UI: {
+headerInfo: {
+typeName: 'Change Status Log',
+typeNamePlural: 'Change Status Log'
+},
+presentationVariant: [{
+sortOrder: [{
+by: 'LogItem',
+direction: #ASC
+}],
+groupBy: [ 'Matnr' ],
+visualizations: [{
+type: #AS_LINEITEM
+}]
+}]
+}
+annotate entity ZCJS_C_CSR_LOG with
+{
+  @UI.facet: [
+  {
+  label: 'Change Status Rule',
+  id: 'HeaderData',
+  purpose: #HEADER,
+  type: #FIELDGROUP_REFERENCE,
+  position: 10 ,
+  targetQualifier: 'HeaderData'
+  },{
+  label: 'General Data',
+  id: 'EditableData',
+  purpose: #STANDARD,
+  type: #FIELDGROUP_REFERENCE,
+  position: 20,
+  targetQualifier: 'GeneralData'
+  } ]
+
+
+
+  @EndUserText.label: 'Material'
+  @UI.selectionField: [{ position: 10 }]
+  @UI.lineItem: [ { position: 10 , importance: #HIGH } ]
+  @UI.fieldGroup: [{ label: 'Material', position: 10, qualifier: 'HeaderData' }]
+  Matnr;
+
+
+  @EndUserText.label: 'Num.'
+  @UI.selectionField: [{ position: 20 }]
+  @UI.lineItem: [ { position: 20 , importance: #MEDIUM } ]
+  @UI.fieldGroup: [{ position: 20, qualifier: 'HeaderData' }]
+  LogItem;
+
+
+  @EndUserText.label: 'Level'
+  @UI.selectionField: [{ position: 25 }]
+  @UI.lineItem: [ { position: 25 , importance: #MEDIUM } ]
+  @UI.fieldGroup: [{ position: 25, qualifier: 'HeaderData' }]
+  LogLevel;
+
+
+  @EndUserText.label: 'Type'
+  @UI.selectionField: [{ position: 30 }]
+  @UI.lineItem: [ { position: 30 , importance: #HIGH , criticality: 'MsgCriticality', criticalityRepresentation: #WITH_ICON } ]
+  @UI.fieldGroup: [{ position: 30, qualifier: 'GeneralData' , criticality: 'MsgCriticality' , criticalityRepresentation: #WITH_ICON }]
+  MsgType;
+
+  @EndUserText.label: 'Message'
+  @UI.selectionField: [{ position: 40 }]
+  @UI.lineItem: [ { position: 40 , importance: #HIGH } ]
+  @UI.fieldGroup: [{ position: 40, qualifier: 'GeneralData' }]
+  MsgText;
+
+
+  @EndUserText.label: 'Rule'
+  @UI.selectionField: [{ position: 50 }]
+  @UI.lineItem: [ { position: 50 , importance: #LOW } ]
+  @UI.fieldGroup: [{ position: 50, qualifier: 'GeneralData' }]
+  RuleID;
+
+
+  @EndUserText.label: 'Msg. ID'
+  MsgID;
+
+  @EndUserText.label: 'Msg. num.'
+  MsgNumber;
+
+
+  @EndUserText.label: 'Parameter 1'
+  MsgPar1;
+
+  @EndUserText.label: 'Parameter 2'
+  MsgPar2;
+
+  @EndUserText.label: 'Parameter 3'
+  MsgPar3;
+
+  @EndUserText.label: 'Parameter 4'
+  MsgPar4;
+
+  @EndUserText.label: 'Date'
+  ChangedOn;
+
+  @EndUserText.label: 'Time'
+  ChangedAt;
+
+  @UI.hidden: true
+  LocalLastChangedAt;
+
+  @UI.hidden: true
+  CsrID;
+
+
+  @UI.hidden: true
+  @EndUserText.label: 'Material'
+  MaterialText;
+
+  @UI.hidden: true
+  @EndUserText.label: 'Rule'
+  RuleText;
+
+  @UI.hidden: true
+  @EndUserText.label: 'Type'
+  MsgTypeText;
+
+  @UI.hidden: true
+  @EndUserText.label: 'Type'
+  MsgCriticality;
+}

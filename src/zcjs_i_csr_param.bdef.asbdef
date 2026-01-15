@@ -1,0 +1,66 @@
+managed implementation in class zbp_cjs_i_csr_param unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZCJS_I_CSR_PARAM alias CSR_Parameters
+persistent table zdjs_csr_param
+draft table zplm_d_csr_param
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( global )
+
+{
+  field ( numbering : managed )
+  ID;
+
+  field ( mandatory : create )
+  Identifier;
+
+  field ( readonly : update )
+  Identifier;
+
+  field ( readonly )
+  LocalCreatedAt,
+  LocalCreatedBy,
+  LastChangedAt,
+  LocalLastChangedAt,
+  LocalLastChangedBy,
+  Item;
+
+  create;
+  update;
+  delete;
+
+  draft action Edit;
+  draft action Activate;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+
+  static action Synchronize;
+  determination Generate_Item_Number on save { create; }
+
+
+  mapping for zdjs_csr_param
+    {
+      ID                 = ID;
+      Identifier         = IDENTIFIER;
+      Item               = ITEM;
+      Sign               = SIGN;
+      Opti               = OPTI;
+      Parameter1         = PARAMETER1;
+      Parameter2         = PARAMETER2;
+      Parameter3         = PARAMETER3;
+      Parameter4         = PARAMETER4;
+      Parameter5         = PARAMETER5;
+      IdentifierDesc     = IDENTIFIER_DESC;
+      ParameterDesc      = PARAMETER_DESC;
+      Documentation      = DOCUMENTATION;
+      Active             = ACTIVE;
+      LocalCreatedBy     = LOCAL_CREATED_BY;
+      LocalCreatedAt     = LOCAL_CREATED_AT;
+      LocalLastChangedBy = LOCAL_LAST_CHANGED_BY;
+      LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+      LastChangedAt      = LAST_CHANGED_AT;
+    }
+}

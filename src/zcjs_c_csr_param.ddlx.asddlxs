@@ -1,0 +1,143 @@
+@Metadata.layer: #CORE
+@UI: { headerInfo: { typeName: 'Part Status Change Parameter', typeNamePlural: 'Part Status Change Parameters', typeImageUrl: 'sap-icon://filter-facets', title.value: 'Identifier' },
+       presentationVariant: [{ sortOrder: [{ by: 'Item', direction: #ASC }], groupBy: [ 'Identifier' ], visualizations: [{ type: #AS_LINEITEM }] }] }
+
+annotate entity ZCJS_C_CSR_PARAM with
+
+{
+  @UI.facet: [ { label: 'Part Status Change Parameter', id: 'HeaderData', purpose: #HEADER, type: #FIELDGROUP_REFERENCE, position: 10 , targetQualifier: 'HeaderData' },
+               { label: 'General Data', id: 'EditableData', purpose: #STANDARD, type: #FIELDGROUP_REFERENCE, position: 20, targetQualifier: 'GeneralData' },
+               { label: 'Change Control', id: 'ChangeControl', purpose: #STANDARD, type: #FIELDGROUP_REFERENCE, position: 100 , targetQualifier: 'ChangeControl' } ]
+
+
+  @EndUserText.label: 'Identifier'
+  @EndUserText.quickInfo: 'Parameter Identifier'
+  @UI.selectionField: [{ position: 10 }]
+  @UI.lineItem: [ { position: 10 , importance: #HIGH, cssDefault:{width: '9rem'} } ]
+  @UI.fieldGroup: [{ position: 10, qualifier: 'HeaderData' }]
+  Identifier;
+
+  @EndUserText.label: 'Item'
+  @EndUserText.quickInfo: 'Item'
+  @UI.selectionField: [{ exclude: true }]
+  @UI.lineItem: [ { position: 20 , importance: #HIGH, cssDefault:{width: '4rem'} } ]
+  @UI.fieldGroup: [{ position: 20, qualifier: 'HeaderData' }]
+  Item;
+
+  @EndUserText.label: 'Sign'
+  @EndUserText.quickInfo: 'Sign'
+  @UI.selectionField: [{ exclude: true }]
+  @UI.lineItem: [ { position: 30 , importance: #MEDIUM } ]
+  @UI.fieldGroup: [{ position: 30, qualifier: 'GeneralData' }]
+  Sign;
+
+  @EndUserText.label: 'Option'
+  @EndUserText.quickInfo: 'Option'
+  @UI.selectionField: [{ exclude: true }]
+  @UI.lineItem: [ { position: 40 , importance: #MEDIUM } ]
+  @UI.fieldGroup: [{ position: 40, qualifier: 'GeneralData' }]
+  Opti;
+
+  @EndUserText.label: 'Parameter 1'
+  @EndUserText.quickInfo: 'Parameter 1 (length 20)'
+  @UI.selectionField: [{ exclude: true }]
+  @UI.lineItem: [ { position: 50 , importance: #MEDIUM, cssDefault:{width: '11rem'} } ]
+  @UI.fieldGroup: [{ label: 'Parameter 1 (length 20)', position: 50, qualifier: 'GeneralData' }]
+  Parameter1;
+
+  @EndUserText.label: 'Parameter 2'
+  @EndUserText.quickInfo: 'Parameter 2 (length 20)'
+  @UI.selectionField: [{ exclude: true }]
+  @UI.lineItem: [ { position: 60 , importance: #MEDIUM, cssDefault:{width: '11rem'} } ]
+  @UI.fieldGroup: [{ label: 'Parameter 2 (length 20)', position: 60, qualifier: 'GeneralData' }]
+  Parameter2;
+
+  @EndUserText.label: 'Parameter 3'
+  @EndUserText.quickInfo: 'Parameter 3 (length 20)'
+  @UI.selectionField: [{ exclude: true }]
+  @UI.lineItem: [ { position: 70 , importance: #MEDIUM , cssDefault:{width: '11rem'}} ]
+  @UI.fieldGroup: [{ label: 'Parameter 3 (length 20)', position: 70, qualifier: 'GeneralData' }]
+  Parameter3;
+
+  @EndUserText.label: 'Parameter 4'
+  @EndUserText.quickInfo: 'Parameter 4 (length 20)'
+  @UI.selectionField: [{ exclude: true }]
+  @UI.lineItem: [{ exclude: true }]
+  @UI.fieldGroup: [{ label: 'Parameter 4 (length 20)', position: 80, qualifier: 'GeneralData' }]
+  Parameter4;
+
+  @EndUserText.label: 'Parameter 5'
+  @EndUserText.quickInfo: 'Parameter 5 (length 20)'
+  @UI.selectionField: [{ exclude: true }]
+  @UI.lineItem: [{ exclude: true }]
+  @UI.fieldGroup: [{ label: 'Parameter 5 (length 20)', position: 90, qualifier: 'GeneralData' }]
+  Parameter5;
+
+  @EndUserText.label: 'Text 1'
+  @EndUserText.quickInfo: 'Text 1 (length 40)'
+  @UI.selectionField: [{ exclude: true }]
+  @UI.lineItem: [ { position: 100 , importance: #MEDIUM } ]
+  @UI.fieldGroup: [{ label: 'Text 1 (length 40)', position: 100, qualifier: 'GeneralData' }]
+  IdentifierDesc;
+
+  @EndUserText.label: 'Text 2'
+  @EndUserText.quickInfo: 'Text 2 (length 100)'
+  @UI.selectionField: [{ exclude: true }]
+  @UI.lineItem: [ { position: 110 , importance: #MEDIUM } ]
+  @UI.fieldGroup: [{ label: 'Text 2 (length 100)' ,position: 110, qualifier: 'GeneralData' }]
+  @UI.multiLineText: true
+  ParameterDesc;
+
+  @EndUserText.label: 'Documentation'
+  @EndUserText.quickInfo: 'Documentation and Notes'
+  @UI.selectionField: [{ exclude: true }]
+  @UI.lineItem: [ { position: 120 , importance: #LOW } ]
+  @UI.fieldGroup: [{ position: 120, qualifier: 'GeneralData' }]
+  @UI.multiLineText: true
+  Documentation;
+
+  @EndUserText.label: 'Active'
+  @EndUserText.quickInfo: 'Active'
+  @UI.selectionField: [{ position: 130 }]
+  @UI.lineItem: [ { position: 130 , importance: #HIGH } ]
+  @UI.fieldGroup: [{ position: 130, qualifier: 'GeneralData' }]
+  Active;
+
+  //-----------------------Actions and hidden fields
+  @UI.lineItem: [ { position: 910, label: 'Synchronize', dataAction: 'Synchronize', invocationGrouping: #CHANGE_SET , type: #FOR_ACTION} ]
+
+  @UI.hidden: true
+  ID;
+
+
+  @EndUserText.label: 'Created by'
+  @UI.selectionField: [{ exclude: true }]
+  @UI.lineItem: [{ exclude: true }]
+  @UI.fieldGroup: [{ position: 200, qualifier: 'ChangeControl' }]
+  @Consumption.valueHelpDefinition: [{ entity: {name: 'ZCJS_R_USER_NAME_VH' , element: 'UserID' } } ]
+  LocalCreatedBy;
+  @EndUserText.label: 'Created at'
+  @UI.selectionField: [{ exclude: true }]
+  @UI.lineItem: [{ exclude: true }]
+  @UI.fieldGroup: [{ position: 210, qualifier: 'ChangeControl' }]
+  LocalCreatedAt;
+  @EndUserText.label: 'Last changed by'
+  @UI.selectionField: [{ exclude: true }]
+  @UI.lineItem: [{ exclude: true }]
+  @UI.fieldGroup: [{ position: 220, qualifier: 'ChangeControl' }]
+  @Consumption.valueHelpDefinition: [{ entity: {name: 'ZCJS_R_USER_NAME_VH' , element: 'UserID' } } ]
+  LocalLastChangedBy;
+  @EndUserText.label: 'Last changed at'
+  @UI.selectionField: [{ exclude: true }]
+  @UI.lineItem: [{ exclude: true }]
+  @UI.fieldGroup: [{ position: 230, qualifier: 'ChangeControl' }]
+  LocalLastChangedAt;
+  @UI.hidden: true
+  @EndUserText.label: 'Created by Name'
+  LocalCreatedByU;
+  @UI.hidden: true
+  @EndUserText.label: 'Last changed by Name'
+  LocalLastChangedByU;
+
+
+}

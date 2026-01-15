@@ -1,0 +1,119 @@
+managed implementation in class zbp_cjs_i_csr_rule unique;
+strict ( 1 );
+with draft;
+
+define behavior for ZCJS_I_CSR_RULE alias CSR_Rule
+persistent table zdjs_csr_rule
+draft table zplm_d_csr_rule
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+
+authorization master ( instance )
+
+{
+  field ( mandatory )
+  RuleType,
+  DescriptionS,
+  ClassName;
+
+  field ( readonly )
+  ID,
+  RuleID,
+  LocalCreatedAt,
+  LocalCreatedBy,
+  LastChangedAt,
+  LocalLastChangedAt,
+  LocalLastChangedBy;
+
+
+  field ( numbering : managed )
+  ID;
+
+  create;
+  update;
+  delete;
+
+  draft action Edit;
+  draft action Activate;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+
+  determination generateRules on save { create; }
+  determination deleteRules on save { delete; }
+  determination genRuleid on save { create; }
+
+  association _CSR_CustomMsg { create; with draft; }
+
+  mapping for zdjs_csr_rule
+    {
+      ID                 = ID;
+      RuleID             = RULE_ID;
+      RuleRef            = RULEREF;
+      RuleType           = RULETYPE;
+      ClassName          = CLSNAME;
+      DescriptionS       = DESCRIPTION_S;
+      DescriptionL       = DESCRIPTION_L;
+      QueryOverview      = QUERY_OVERVIEW;
+      Comments           = COMMENTS;
+      RuleCheck          = RULE_CHECK;
+      MessageTrue        = MESSAGE_TRUE;
+      MessageFalse       = MESSAGE_FALSE;
+      Active             = ACTIVE;
+      LocalCreatedBy     = LOCAL_CREATED_BY;
+      LocalCreatedAt     = LOCAL_CREATED_AT;
+      LocalLastChangedBy = LOCAL_LAST_CHANGED_BY;
+      LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+      LastChangedAt      = LAST_CHANGED_AT;
+    }
+}
+
+
+
+define behavior for ZCJS_I_CSR_MSG alias CSR_CustomMsg
+persistent table zdjs_csr_msg
+draft table zplm_d_csr_msg
+lock dependent by _CSR_Rule
+authorization dependent by _CSR_Rule
+etag master LocalLastChangedAt
+
+{
+
+  field ( mandatory : create )
+  MsgType,
+  Language;
+
+  field ( readonly )
+  RuleUUID,
+  LocalCreatedAt,
+  LocalCreatedBy,
+  LastChangedAt,
+  LocalLastChangedAt,
+  LocalLastChangedBy;
+
+
+  field ( readonly : update )
+  MsgType,
+  Language;
+
+  update;
+  delete;
+
+
+  association _CSR_Rule { with draft; }
+
+  mapping for zdjs_csr_msg
+    {
+      RuleUUID           = RULE_UUID;
+      MsgType            = MSG_TYPE;
+      Language           = LANGUAGE;
+      MsgText            = MSG_TEXT;
+      Active             = ACTIVE;
+      LocalCreatedBy     = LOCAL_CREATED_BY;
+      LocalCreatedAt     = LOCAL_CREATED_AT;
+      LocalLastChangedBy = LOCAL_LAST_CHANGED_BY;
+      LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+      LastChangedAt      = LAST_CHANGED_AT;
+    }
+
+}

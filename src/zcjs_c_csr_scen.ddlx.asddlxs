@@ -1,0 +1,164 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+typeName: 'Part Status Change Configuration' ,
+typeNamePlural: 'Part Status Change Configuration',
+typeImageUrl: 'sap-icon://action-settings',
+title.value: 'Description'
+}
+annotate entity ZCJS_C_CSR_SCEN with
+{
+  @UI.facet: [
+  {
+  label: 'Part Status Change Configuration',
+  id: 'HeaderData',
+  purpose: #HEADER,
+  type: #FIELDGROUP_REFERENCE,
+  position: 10 ,
+  targetQualifier: 'HeaderData'
+
+  },{
+  label: 'General Data',
+  id: 'GeneralContainer',
+  type: #COLLECTION ,
+  position: 20,
+  targetQualifier: 'GeneralContainer'
+
+  },{
+  label: 'Configuration is Active',
+  id: 'GeneralData',
+  parentId: 'GeneralContainer',
+  purpose: #STANDARD,
+  type: #FIELDGROUP_REFERENCE,
+  position: 30,
+  targetQualifier: 'GeneralData'
+
+  },{
+  label: 'Automated Change',
+  id: 'AutoData',
+  parentId: 'GeneralContainer',
+  purpose: #STANDARD,
+  type: #FIELDGROUP_REFERENCE,
+  position: 50,
+  targetQualifier: 'AutoData'
+  },{
+  label: 'Deep Change',
+  id: 'DeepData',
+  parentId: 'GeneralContainer',
+  purpose: #STANDARD,
+  type: #FIELDGROUP_REFERENCE,
+  position: 40,
+  targetQualifier: 'DeepData'
+
+
+  },{
+  label: 'Configuration',
+  id: 'RulesData',
+  purpose: #STANDARD,
+  type: #LINEITEM_REFERENCE,
+  position: 60,
+  targetElement: '_Rules'
+
+
+  },{
+  label: 'Change Control',
+  id: 'ChangeControl',
+  purpose: #STANDARD,
+  type: #FIELDGROUP_REFERENCE,
+  position: 100 ,
+  targetQualifier: 'ChangeControl'
+  }
+  ]
+
+
+  @EndUserText.label: 'From Status'
+  @UI.selectionField: [{ position: 20 }]
+  @UI.lineItem: [ { position: 20 , importance: #HIGH } ]
+  @UI.fieldGroup: [{ position: 20, qualifier: 'HeaderData' }]
+  @Consumption.valueHelpDefinition: [ { entity: { name: 'ZCJS_R_CSR_MMSTA_VH', element: 'mmsta' } }]
+  CurrentStatus;
+
+  @EndUserText.label: 'To Status'
+  @UI.selectionField: [{ position: 30 }]
+  @UI.lineItem: [ { position: 30 , importance: #HIGH } ]
+  @UI.fieldGroup: [{ position: 30, qualifier: 'HeaderData' }]
+  @Consumption.valueHelpDefinition: [ { entity: { name: 'ZCJS_R_CSR_MMSTA_VH', element: 'mmsta' } }]
+  TargetStatus;
+
+  @EndUserText.label: 'Combination Description'
+  @UI.selectionField: [{ position: 40 }]
+  @UI.lineItem: [ { position: 40 , importance: #LOW } ]
+  Description;
+
+  @EndUserText.label: 'Active'
+  @UI.selectionField: [{ position: 50 }]
+  @UI.lineItem: [ { position: 50 , importance: #MEDIUM } ]
+  @UI.fieldGroup: [{ position: 50, qualifier: 'GeneralData' }]
+  Active;
+
+  @EndUserText.label: 'Automated'
+  @EndUserText.quickInfo: 'Change is applied Automatically'
+  @UI.selectionField: [{ position: 60 }]
+  @UI.lineItem: [ { exclude: true } ] // [ { position: 60 , importance: #MEDIUM } ]
+  @UI.fieldGroup: [ { position: 60, qualifier: 'AutoData' }]
+  Automatic;
+
+  @EndUserText.label: 'Time From'
+  @EndUserText.quickInfo: 'Change is applied from this time on'
+  @UI.selectionField: [{ position: 70 }]
+  @UI.lineItem: [ { exclude: true } ] // [ { position: 70 , importance: #MEDIUM } ]
+  @UI.fieldGroup: [ { position: 70, qualifier: 'AutoData' }]
+  TimeFrom;
+
+  @EndUserText.label: 'Time To'
+  @EndUserText.quickInfo: 'Change is applied until this time'
+  @UI.selectionField: [{ position: 80 }]
+  @UI.lineItem: [ { exclude: true } ] // [ { position: 80 , importance: #MEDIUM } ]
+  @UI.fieldGroup: [ { position: 80, qualifier: 'AutoData' }]
+  TimeTo;
+
+
+  @EndUserText.label: 'Change Unique Children'
+  @EndUserText.quickInfo: 'Change is applied also on unique children of material'
+  @UI.selectionField: [{ position: 90 }]
+  @UI.lineItem: [ { exclude: true } ] // [ { position: 90 , importance: #MEDIUM } ]
+  @UI.fieldGroup: [ { position: 90, qualifier: 'DeepData' }]
+  Deep;
+
+
+  @UI.hidden: true
+  @EndUserText.label: 'From Status Description'
+  CMStatText;
+
+  @UI.hidden: true
+  @EndUserText.label: 'To Status Description'
+  TMStatText;
+
+  @EndUserText.label: 'Created by'
+  @UI.selectionField: [{ exclude: true }]
+  @UI.lineItem: [{ exclude: true }]
+  @UI.fieldGroup: [{ position: 200, qualifier: 'ChangeControl' }]
+  @Consumption.valueHelpDefinition: [{ entity: {name: 'ZCJS_R_USER_NAME_VH' , element: 'UserID' } } ]
+  LocalCreatedBy;
+  @EndUserText.label: 'Created at'
+  @UI.selectionField: [{ exclude: true }]
+  @UI.lineItem: [{ exclude: true }]
+  @UI.fieldGroup: [{ position: 210, qualifier: 'ChangeControl' }]
+  LocalCreatedAt;
+  @EndUserText.label: 'Last changed by'
+  @UI.selectionField: [{ exclude: true }]
+  @UI.lineItem: [{ exclude: true }]
+  @UI.fieldGroup: [{ position: 220, qualifier: 'ChangeControl' }]
+  @Consumption.valueHelpDefinition: [{ entity: {name: 'ZCJS_R_USER_NAME_VH' , element: 'UserID' } } ]
+  LocalLastChangedBy;
+  @EndUserText.label: 'Last changed at'
+  @UI.selectionField: [{ exclude: true }]
+  @UI.lineItem: [{ exclude: true }]
+  @UI.fieldGroup: [{ position: 230, qualifier: 'ChangeControl' }]
+  LocalLastChangedAt;
+  @UI.hidden: true
+  @EndUserText.label: 'Created by Name'
+  LocalCreatedByU;
+  @UI.hidden: true
+  @EndUserText.label: 'Last changed by Name'
+  LocalLastChangedByU;
+}

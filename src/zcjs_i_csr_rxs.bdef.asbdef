@@ -1,0 +1,48 @@
+managed implementation in class zbp_cjs_i_csr_rxs unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZCJS_I_CSR_RXS alias CSR_Rule_Scenario
+persistent table zdjs_csr_rxs
+draft table zdjs_d_csr_rxs
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( global )
+
+{
+
+  field ( readonly )
+  LocalCreatedAt,
+  LocalCreatedBy,
+  LastChangedAt,
+  LocalLastChangedAt,
+  LocalLastChangedBy;
+
+  field ( readonly : update )
+  CurrentStatus,
+  TargetStatus,
+  RuleUUID;
+
+  create;
+  update;
+  delete;
+
+  draft action Edit;
+  draft action Activate;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for zdjs_csr_rxs
+    {
+      CurrentStatus      = CURRENT_STATUS;
+      TargetStatus       = TARGET_STATUS;
+      RuleUUID           = RuleUUID;
+      active             = ACTIVE;
+      LocalCreatedBy     = LOCAL_CREATED_BY;
+      LocalCreatedAt     = LOCAL_CREATED_AT;
+      LocalLastChangedBy = LOCAL_LAST_CHANGED_BY;
+      LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+      LastChangedAt      = LAST_CHANGED_AT;
+    }
+}

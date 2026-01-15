@@ -1,0 +1,111 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+typeName: 'Access Profile Assignment' ,
+typeNamePlural: 'Access Profile Assignment',
+typeImageUrl: 'sap-icon://badge',
+title.value: 'AccessIndicator_Text'
+}
+annotate entity ZCJS_C_CSR_AUTH with
+{
+  @UI.facet: [
+  {
+  label: 'Access Profile Assignment',
+  id: 'HeaderDataID1',
+  purpose: #HEADER,
+  type: #FIELDGROUP_REFERENCE,
+  position: 10,
+  targetQualifier: 'HeaderDataTQ1'
+  },
+  {
+  label: 'General Data',
+  id: 'GeneralDataID1',
+  purpose: #STANDARD,
+  type: #FIELDGROUP_REFERENCE,
+  position: 20,
+  targetQualifier: 'GeneralDataTQ1'
+  },{
+  label: 'Change Control',
+  id: 'ChangeControl',
+  purpose: #STANDARD,
+  type: #FIELDGROUP_REFERENCE,
+  position: 100 ,
+  targetQualifier: 'ChangeControl'
+  }
+  ]
+
+  @EndUserText.label: 'Plant'
+  @UI.selectionField: [{ position: 10 }]
+  @UI.lineItem: [ { position: 10 , importance: #HIGH } ]
+  @UI.fieldGroup: [{ position: 10, qualifier: 'HeaderDataTQ1' }]
+  @Consumption.valueHelpDefinition: [ { entity: { name: 'ZCJS_R_CSR_PLANT_VH', element: 'werks' } }]
+  Werks;
+
+  @EndUserText.label: 'Profile'
+  @UI.selectionField: [{ position: 20 }]
+  @UI.lineItem: [ { position: 20 , importance: #HIGH } ]
+  @UI.fieldGroup: [{ position: 20, qualifier: 'HeaderDataTQ1' }]
+  @Consumption.valueHelpDefinition: [ { entity: { name: 'ZCJS_R_CSR_AC_IND_VH', element: 'AccessIndicator' } }]
+  AccessIndicator;
+
+  @EndUserText.label: 'Role'
+  @UI.selectionField: [{ position: 30 }]
+  @UI.lineItem: [ { position: 30 , importance: #HIGH } ]
+  @UI.fieldGroup: [{ position: 30, qualifier: 'HeaderDataTQ1' }]
+  @Consumption.valueHelpDefinition: [ { entity: { name: 'ZCJS_R_ROLE_VH', element: 'agr_name' } }]
+  Role;
+
+  @EndUserText.label: 'Active'
+  @UI.selectionField: [{ position: 40 }]
+  @UI.lineItem: [ { position: 40 , importance: #HIGH } ]
+  @UI.fieldGroup: [{ position: 40, qualifier: 'GeneralDataTQ1' }]
+  Active;
+
+  @EndUserText.label: 'Short Description'
+  @UI.selectionField: [{exclude: true}]
+  @UI.lineItem: [{exclude: true}]
+  @UI.fieldGroup: [{ position: 50, qualifier: 'GeneralDataTQ1' }]
+  Description;
+
+  @EndUserText.label: 'Profile Description'
+  // @UI.selectionField: [{exclude: true}]
+  // @UI.lineItem: [{exclude: true}]
+  @UI.hidden: true
+  AccessIndicator_Text;
+
+
+  @EndUserText.label: 'Created by'
+  @UI.selectionField: [{exclude: true}]
+  @UI.lineItem: [{exclude: true}]
+  @UI.fieldGroup: [{ position: 200, qualifier: 'ChangeControl' }]
+  @Consumption.valueHelpDefinition: [{ entity: {name: 'ZCJS_R_USER_NAME_VH' , element: 'UserID' } } ]
+  LocalCreatedBy;
+  @EndUserText.label: 'Created at'
+  @UI.selectionField: [{exclude: true}]
+  @UI.lineItem: [{exclude: true}]
+  @UI.fieldGroup: [{ position: 210, qualifier: 'ChangeControl' }]
+  LocalCreatedAt;
+  @EndUserText.label: 'Last changed by'
+  @UI.selectionField: [{exclude: true}]
+  @UI.lineItem: [{exclude: true}]
+  @UI.fieldGroup: [{ position: 220, qualifier: 'ChangeControl' }]
+  @Consumption.valueHelpDefinition: [{ entity: {name: 'ZCJS_R_USER_NAME_VH' , element: 'UserID' } } ]
+  LocalLastChangedBy;
+  @EndUserText.label: 'Last changed at'
+  @UI.selectionField: [{exclude: true}]
+  @UI.lineItem: [{exclude: true}]
+  @UI.fieldGroup: [{ position: 230, qualifier: 'ChangeControl' }]
+  LocalLastChangedAt;
+  @UI.hidden: true
+  @EndUserText.label: 'Created by Name'
+  LocalCreatedByU;
+  @UI.hidden: true
+  @EndUserText.label: 'Last changed by Name'
+  LocalLastChangedByU;
+
+  @UI.hidden: true
+  @EndUserText.label: 'Plant Description'
+  PlantText;
+  @UI.hidden: true
+  @EndUserText.label: 'Role Description'
+  Role_Text;
+}

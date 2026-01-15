@@ -1,0 +1,328 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+typeName: 'Sales Order Blocking entry',
+typeNamePlural: 'Sales Order Blocking entries',
+typeImageUrl: 'sap-icon://locked',
+title.value: 'MStatText'
+}
+annotate entity zcjs_c_csr_blk with
+{
+
+  @UI.facet: [
+  {
+  label: 'Sales Order Blocking entry',
+  id: 'HeaderData',
+  purpose: #HEADER,
+  type: #FIELDGROUP_REFERENCE,
+  position: 10,
+  targetQualifier: 'HeaderData'
+  },{
+  label: 'General Data',
+  id: 'GeneralData',
+  purpose: #STANDARD,
+  type: #FIELDGROUP_REFERENCE,
+  position: 20,
+  targetQualifier: 'GeneralData'
+  },{
+  label: 'Document Categories',
+  id: 'DocumentCategories',
+  purpose: #STANDARD,
+  type: #FIELDGROUP_REFERENCE,
+  position: 20,
+  targetQualifier: 'DocumentCategories'
+  },{
+  hidden: true,
+  label: 'Additional Logic',
+  id: 'AdditionalLogic',
+  purpose: #STANDARD,
+  type: #FIELDGROUP_REFERENCE,
+  position: 20,
+  targetQualifier: 'AdditionalLogic'
+  },{
+  label: 'Change Control',
+  id: 'ChangeControl',
+  purpose: #STANDARD,
+  type: #FIELDGROUP_REFERENCE,
+  position: 100 ,
+  targetQualifier: 'ChangeControl'
+  }
+  ]
+
+
+  @EndUserText.label: 'Status (Plant-Level)'
+  @UI.selectionField: [{ position: 10 }]
+  @UI.lineItem: [ { position: 10 , importance: #HIGH, cssDefault.width: '9rem' } ]
+  @UI.fieldGroup: [{ position: 10, qualifier: 'HeaderData' }]
+  @Consumption.valueHelpDefinition: [ { entity: { name: 'ZCJS_R_CSR_MMSTA_VH', element: 'mmsta' } }]
+  Mmsta;
+
+  @EndUserText.label: 'Plant'
+  @UI.selectionField: [{ position: 30 }]
+  @UI.lineItem: [ { position: 30 , importance: #HIGH, cssDefault.width: '4rem' } ]
+  @UI.fieldGroup: [{ position: 30, qualifier: 'HeaderData' }]
+  @Consumption.valueHelpDefinition: [ { entity: { name: 'ZCJS_R_CSR_PLANT_VH', element: 'werks' } }]
+  Werks;
+
+  @EndUserText.label: 'Inquiry' //A
+  @EndUserText.quickInfo: 'Inquiry'
+  @UI.selectionField: [{exclude: true}]
+  @UI.lineItem: [ { position: 40 , importance: #MEDIUM , criticality: 'Crit_Inquiry', criticalityRepresentation: #WITHOUT_ICON , cssDefault:{width: '5rem'}} ]
+  @UI.fieldGroup: [{ position: 40, qualifier: 'DocumentCategories' }]
+  Inquiry;
+  @EndUserText.label: 'Quotation' //B
+  @EndUserText.quickInfo: 'Quotation'
+  @UI.selectionField: [{exclude: true}]
+  @UI.lineItem: [ { position: 50 , importance: #MEDIUM , criticality: 'Crit_Quotation', criticalityRepresentation: #WITHOUT_ICON , cssDefault:{width: '5rem'} } ]
+  @UI.fieldGroup: [{ position: 50, qualifier: 'DocumentCategories' }]
+  Quotation;
+  @EndUserText.label: 'Sales Order' //C
+  @EndUserText.quickInfo: 'Order'
+  @UI.selectionField: [{exclude: true}]
+  @UI.lineItem: [ { position: 60 , importance: #MEDIUM , criticality: 'Crit_SalesOrder', criticalityRepresentation: #WITHOUT_ICON , cssDefault:{width: '6rem'} } ]
+  @UI.fieldGroup: [{ position: 60, qualifier: 'DocumentCategories' }]
+  SalesOrder;
+  @EndUserText.label: 'Prod Proposal' //D
+  @EndUserText.quickInfo: 'Item Proposal'
+  @UI.selectionField: [{exclude: true}]
+  @UI.lineItem: [ { position: 70 , importance: #MEDIUM , criticality: 'Crit_ProdProposal', criticalityRepresentation: #WITHOUT_ICON , cssDefault:{width: '7rem'} } ]
+  @UI.fieldGroup: [{ position: 70, qualifier: 'DocumentCategories' }]
+  ProdProposal;
+  @EndUserText.label: 'Scheduling Agreement' //E
+  @EndUserText.quickInfo: 'Scheduling Agreement'
+  @UI.selectionField: [{exclude: true}]
+  @UI.lineItem: [ { position: 80 , importance: #MEDIUM , criticality: 'Crit_SchedulingAgr', criticalityRepresentation: #WITHOUT_ICON , cssDefault:{width: '7rem'} } ]
+  @UI.fieldGroup: [{ position: 80, qualifier: 'DocumentCategories' }]
+  SchedulingAgr;
+
+  @UI.hidden: true
+  @EndUserText.label: 'Scheduling Agreement with ESA' //F
+  @EndUserText.quickInfo: 'Scheduling Agreement with External Service Agent'
+  @UI.lineItem: [{ cssDefault.width: '12rem' }]
+  SchedulingAgrESA;
+
+  @EndUserText.label: 'Value Contract' //0
+  @EndUserText.quickInfo: 'Master Contract'
+  @UI.selectionField: [{exclude: true}]
+  @UI.lineItem: [ { position: 100 , importance: #MEDIUM , criticality: 'Crit_ValueContract', criticalityRepresentation: #WITHOUT_ICON , cssDefault:{width: '7rem'} } ]
+  @UI.fieldGroup: [{ position: 100, qualifier: 'DocumentCategories' }]
+  ValueContract;
+  @EndUserText.label: 'Contract' //G
+  @EndUserText.quickInfo: 'Contract'
+  @UI.selectionField: [{exclude: true}]
+  @UI.lineItem: [ { position: 110 , importance: #MEDIUM , criticality: 'Crit_Contract', criticalityRepresentation: #WITHOUT_ICON , cssDefault:{width: '6rem'} } ]
+  @UI.fieldGroup: [{ position: 110, qualifier: 'DocumentCategories' }]
+  Contract;
+  @EndUserText.label: 'Returns' //H
+  @EndUserText.quickInfo: 'Returns'
+  @UI.selectionField: [{exclude: true}]
+  @UI.lineItem: [ { position: 120 , importance: #MEDIUM , criticality: 'Crit_Returns', criticalityRepresentation: #WITHOUT_ICON , cssDefault:{width: '6rem'} } ]
+  @UI.fieldGroup: [{ position: 120, qualifier: 'DocumentCategories' }]
+  Returns;
+
+  @UI.hidden: true
+  @EndUserText.label: 'Order Without Charge' //I
+  @EndUserText.quickInfo: 'Order Without Charge'
+  OrderWOCharge;
+
+  @EndUserText.label: 'Free Delivery' //J
+  @EndUserText.quickInfo: 'Delivery'
+  @UI.selectionField: [{exclude: true}]
+  @UI.lineItem: [ { position: 140 , importance: #MEDIUM , criticality: 'Crit_FreeDelivery', criticalityRepresentation: #WITHOUT_ICON , cssDefault:{width: '8rem'} } ]
+  @UI.fieldGroup: [{ position: 140, qualifier: 'DocumentCategories' }]
+  FreeDelivery;
+
+  // @UI.hidden: true
+  @EndUserText.label: 'Credit Memo Request' //K
+  @EndUserText.quickInfo: 'Credit Memo Request'
+  @UI.selectionField: [{exclude: true}]
+  @UI.lineItem: [ { position: 150 , importance: #MEDIUM , criticality: 'Crit_CreditMemoRequest', criticalityRepresentation: #WITHOUT_ICON , cssDefault:{width: '6rem'} } ]
+  @UI.fieldGroup: [{ position: 150, qualifier: 'DocumentCategories' }]
+  CreditMemoRequest;
+
+  // @UI.hidden: true
+  @EndUserText.label: 'Debit Memo Request' //L
+  @EndUserText.quickInfo: 'Debit Memo Request'
+  @UI.selectionField: [{exclude: true}]
+  @UI.lineItem: [ { position: 160 , importance: #MEDIUM , criticality: 'Crit_DebitMemoReques', criticalityRepresentation: #WITHOUT_ICON , cssDefault:{width: '6rem'} } ]
+  @UI.fieldGroup: [{ position: 160, qualifier: 'DocumentCategories' }]
+  DebitMemoReques;
+
+  @EndUserText.label: 'Credit Memo' //O
+  @EndUserText.quickInfo: 'Credit Memo'
+  @UI.selectionField: [{exclude: true}]
+  @UI.lineItem: [ { position: 170 , importance: #MEDIUM , criticality: 'Crit_CreditMemo', criticalityRepresentation: #WITHOUT_ICON , cssDefault:{width: '6rem'} } ]
+  @UI.fieldGroup: [{ position: 170, qualifier: 'DocumentCategories' }]
+  CreditMemo;
+  @EndUserText.label: 'Debit Memo' //P
+  @EndUserText.quickInfo: 'Debit Memo'
+  @UI.selectionField: [{exclude: true}]
+  @UI.lineItem: [ { position: 180 , importance: #MEDIUM , criticality: 'Crit_DebitMemo', criticalityRepresentation: #WITHOUT_ICON , cssDefault:{width: '6rem'} } ]
+  @UI.fieldGroup: [{ position: 180, qualifier: 'DocumentCategories' }]
+  DebitMemo;
+
+  @UI.hidden: true
+  @EndUserText.label: 'Independent Reqts Plan' //W
+  @EndUserText.quickInfo: 'Independent Reqts Plan'
+  IndReqtsPlan;
+
+  @UI.hidden: true
+  @EndUserText.label: 'Delivery Block' //Z1
+  @EndUserText.quickInfo: 'Additional Logic 1'
+  @UI.selectionField: [{exclude: true}]
+  AdditionalLogic1;
+
+  @UI.hidden: true
+  @EndUserText.label: 'Additional Logic 2' //Z2
+  @EndUserText.quickInfo: 'Additional Logic 2'
+  @UI.selectionField: [{exclude: true}]
+  AdditionalLogic2;
+
+  @EndUserText.label: 'System Reaction'
+  @UI.selectionField: [{ position: 220 }]
+  @UI.lineItem: [ { position: 220 , importance: #MEDIUM , criticality: 'BlockIndCriticality' , cssDefault:{width: '7rem'}} ]
+  @UI.fieldGroup: [{ position: 220, qualifier: 'GeneralData' , criticality: 'BlockIndCriticality' } ]
+  @Consumption.valueHelpDefinition: [ { entity: { name: 'ZCJS_R_CSR_BL_IND_VH', element: 'BlockIndicator' } }]
+  BlockedInd;
+
+  @EndUserText.label: 'Active'
+  @UI.selectionField: [{ position: 230 }]
+  @UI.lineItem: [ { position: 230 , importance: #MEDIUM , criticality: 'ActiveCriticality', criticalityRepresentation: #WITHOUT_ICON } ]
+  @UI.fieldGroup: [{ position: 230, qualifier: 'GeneralData' , criticality: 'ActiveCriticality', criticalityRepresentation: #WITHOUT_ICON }]
+  Active;
+
+
+  @EndUserText.label: 'Comments'
+  @UI.selectionField: [{exclude: true}]
+  @UI.lineItem: [ { position: 240 , importance: #LOW } ]
+  @UI.fieldGroup: [{ position: 240, qualifier: 'GeneralData' }]
+  @UI.multiLineText: true
+  CsrComments;
+
+
+  @EndUserText.label: 'Created by'
+  @UI.selectionField: [{exclude: true}]
+  @UI.lineItem: [{exclude: true}]
+  @UI.fieldGroup: [{ position: 400, qualifier: 'ChangeControl' }]
+  @Consumption.valueHelpDefinition: [{ entity: {name: 'ZCJS_R_USER_NAME_VH' , element: 'UserID' } } ]
+  LocalCreatedBy;
+  @EndUserText.label: 'Created at'
+  @UI.selectionField: [{exclude: true}]
+  @UI.lineItem: [{exclude: true}]
+  @UI.fieldGroup: [{ position: 410, qualifier: 'ChangeControl' }]
+  LocalCreatedAt;
+  @EndUserText.label: 'Last changed by'
+  @UI.selectionField: [{exclude: true}]
+  @UI.lineItem: [{exclude: true}]
+  @UI.fieldGroup: [{ position: 420, qualifier: 'ChangeControl' }]
+  @Consumption.valueHelpDefinition: [{ entity: {name: 'ZCJS_R_USER_NAME_VH' , element: 'UserID' } } ]
+  LocalLastChangedBy;
+  @EndUserText.label: 'Last changed at'
+  @UI.selectionField: [{exclude: true}]
+  @UI.lineItem: [{exclude: true}]
+  @UI.fieldGroup: [{ position: 430, qualifier: 'ChangeControl' }]
+  LocalLastChangedAt;
+  @UI.hidden: true
+  @EndUserText.label: 'Created by Name'
+  LocalCreatedByU;
+  @UI.hidden: true
+  @EndUserText.label: 'Last changed by Name'
+  LocalLastChangedByU;
+
+
+  @UI.hidden: true
+  BlockIndCriticality;
+
+  @UI.hidden: true
+  ActiveCriticality;
+
+  @UI.hidden: true
+  Crit_Inquiry;
+  @UI.hidden: true
+  Crit_Quotation;
+  @UI.hidden: true
+  Crit_SalesOrder;
+  @UI.hidden: true
+  Crit_ProdProposal;
+  @UI.hidden: true
+  Crit_SchedulingAgr;
+  @UI.hidden: true
+  Crit_SchedulingAgrESA;
+  @UI.hidden: true
+  Crit_ValueContract;
+  @UI.hidden: true
+  Crit_Contract;
+  @UI.hidden: true
+  Crit_Returns;
+  @UI.hidden: true
+  Crit_OrderWOCharge;
+  @UI.hidden: true
+  Crit_FreeDelivery;
+  @UI.hidden: true
+  Crit_CreditMemoRequest;
+  @UI.hidden: true
+  Crit_DebitMemoReques;
+  @UI.hidden: true
+  Crit_CreditMemo;
+  @UI.hidden: true
+  Crit_DebitMemo;
+  @UI.hidden: true
+  Crit_IndReqtsPlan;
+  @UI.hidden: true
+  Crit_AdditionalLogic1;
+  @UI.hidden: true
+  Crit_AdditionalLogic2;
+
+  @UI.hidden: true
+  Text_Inquiry;
+  @UI.hidden: true
+  Text_Quotation;
+  @UI.hidden: true
+  Text_SalesOrder;
+  @UI.hidden: true
+  Text_ProdProposal;
+  @UI.hidden: true
+  Text_SchedulingAgr;
+  @UI.hidden: true
+  Text_SchedulingAgrESA;
+  @UI.hidden: true
+  Text_ValueContract;
+  @UI.hidden: true
+  Text_Contract;
+  @UI.hidden: true
+  Text_Returns;
+  @UI.hidden: true
+  Text_OrderWOCharge;
+  @UI.hidden: true
+  Text_FreeDelivery;
+  @UI.hidden: true
+  Text_CreditMemoRequest;
+  @UI.hidden: true
+  Text_DebitMemoReques;
+  @UI.hidden: true
+  Text_CreditMemo;
+  @UI.hidden: true
+  Text_DebitMemo;
+  @UI.hidden: true
+  Text_IndReqtsPlan;
+  @UI.hidden: true
+  Text_AdditionalLogic1;
+  @UI.hidden: true
+  Text_AdditionalLogic2;
+
+
+  @EndUserText.label: 'Status Description'
+  MStatText;
+
+  @UI.hidden: true
+  @EndUserText.label: 'All Document Types'
+  @EndUserText.quickInfo: 'All Document Types'
+  AllDocsFlag;
+
+  @UI.hidden: true
+  @EndUserText.label: 'Ind. Description'
+  BlockIndicatorText;
+
+  @UI.hidden: true
+  @EndUserText.label: 'Plant Name'
+  PlantText;
+}

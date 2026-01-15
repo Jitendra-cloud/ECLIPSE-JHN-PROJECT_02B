@@ -1,0 +1,240 @@
+managed implementation in class zbp_cjs_i_csr_head unique;
+strict ( 2 );
+with draft;
+
+define behavior for zcjs_i_csr_head alias CSRequest
+persistent table zdjs_csr_head
+draft table zdjs_d_csr_head
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( instance )
+
+{
+
+  field ( mandatory : create, readonly : update )
+  Werks;
+
+  field ( readonly )
+  ID,
+  Csrnr,
+  Issues,
+  LocalCreatedAt,
+  LocalCreatedBy,
+  LastChangedAt,
+  LocalLastChangedAt,
+  LocalLastChangedBy;
+
+  field ( features : instance ) CsrHStatus, InitIndicator, ModeIndicator, Assignee;
+
+
+  field ( numbering : managed )
+  ID;
+
+
+
+  create ( precheck, features : global );
+  update;
+  delete ( features : instance );
+
+  action ( features : instance ) submitRequest result [1] $self;
+  action ( features : instance ) assignRequest deep parameter ZCJS_B_CSR_ASSIGNEE result [1] $self;
+  action ( features : instance ) applyChanges result [1] $self;  ////---Incomplete
+  action ( features : instance ) checkRules result [1] $self;  ////---Incomplete
+  action ( features : instance ) cancelRequest result [1] $self;
+  action ( features : instance ) HoldPORequest result [1] $self;
+  action ( features : instance ) setOnHold result [1] $self;
+  action ( features : instance ) setOpen result [1] $self;
+
+
+//  // action ( features : instance ) processRequest deep parameter ZPLM_B_CSR_EXEC_IND result [1] $self;
+
+  draft action ( features : instance ) Edit;
+  draft action Activate;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+
+
+  determination AssignCSRNumber on save { create; }
+  determination DeleteNotifications on save { delete; }
+//  // determination ChangeStatusToOpen on save { field CsrHStatus; }
+
+  association _Item { create ( precheck, features : instance ); with draft; }
+  association _Attachments { create; with draft; }
+  association _Log { create; with draft; }
+
+
+
+  mapping for zdjs_csr_head
+    {
+      ID                 = ID;
+      Csrnr              = CSRNR;
+      Werks              = WERKS;
+      InitIndicator      = INIT_INDICATOR;
+      ModeIndicator      = MODE_INDICATOR;
+      Assignee           = ASSIGNEE;
+      CsrHStatus         = CSR_H_STATUS;
+      CsrComments        = CSR_COMMENTS;
+      Issues             = ISSUES;
+      LocalCreatedBy     = LOCAL_CREATED_BY;
+      LocalCreatedAt     = LOCAL_CREATED_AT;
+      LocalLastChangedBy = LOCAL_LAST_CHANGED_BY;
+      LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+      LastChangedAt      = LAST_CHANGED_AT;
+    }
+}
+
+
+define behavior for ZCJS_I_CSR_ITEM alias CSR_Item
+persistent table zdjs_csr_item
+draft table zplm_d_csr_item
+lock dependent by _Header
+authorization dependent by _Header
+etag master LocalLastChangedAt
+
+{
+  field ( mandatory : create )
+  Matnr,
+  TargetStatus;
+
+  field ( readonly )
+  CsrID,
+  CurrentStatus,
+  LocalCreatedAt,
+  LocalCreatedBy,
+  LastChangedAt,
+  LocalLastChangedAt,
+  LocalLastChangedBy;
+
+  field ( readonly : update )
+  Matnr;
+
+  field ( features : instance ) TargetStatus, CsrIStatus;
+
+  update;
+  delete ( features : instance );
+
+
+  determination SetCurrentStatus on modify { field Matnr; }
+
+  association _Header { with draft; }
+
+  mapping for zdjs_csr_item
+    {
+      CsrID              = CSR_ID;
+      Matnr              = MATNR;
+      CurrentStatus      = CURRENT_STATUS;
+      TargetStatus       = TARGET_STATUS;
+      CsrIStatus         = CSR_I_STATUS;
+      CsrComments        = CSR_COMMENTS;
+      LocalCreatedBy     = LOCAL_CREATED_BY;
+      LocalCreatedAt     = LOCAL_CREATED_AT;
+      LocalLastChangedBy = LOCAL_LAST_CHANGED_BY;
+      LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+      LastChangedAt      = LAST_CHANGED_AT;
+    }
+}
+
+
+define behavior for zcjs_i_csr_atts alias Attachments
+persistent table zdjs_csr_atts
+draft table zplm_d_csr_atts
+
+lock dependent by _CSRequest
+authorization dependent by _CSRequest
+etag master LocalLastChangedAt
+{
+  update; delete;
+  field ( numbering : managed ) AttachId;
+
+  field ( readonly ) AttachId, CsrId;
+
+  field ( mandatory : create, readonly : update ) AttComments;
+
+  association _CSRequest { with draft; }
+
+  mapping for zdjs_csr_atts
+    {
+      csrid              = CSR_ID;
+      attachid           = ATTACH_ID;
+      attcomments        = ATT_COMMENTS;
+      attachment         = ATTACHMENT;
+      mimetype           = MIMETYPE;
+      filename           = FILENAME;
+      LocalCreatedBy     = LOCAL_CREATED_BY;
+      LocalCreatedAt     = LOCAL_CREATED_AT;
+      LocalLastChangedBy = LOCAL_LAST_CHANGED_BY;
+      LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+      LastChangedAt      = LAST_CHANGED_AT;
+    }
+
+}
+
+
+
+define behavior for ZCJS_I_CSR_LOG alias CSR_Log
+persistent table zdjs_csr_log
+draft table zplm_d_csr_log
+
+lock dependent by _Header
+authorization dependent by _Header
+etag master LocalLastChangedAt
+
+{
+  field ( readonly )
+  Matnr,
+  logitem,
+  LogLevel,
+
+  CsrID,
+  MsgType,
+  MsgText,
+  RuleID,
+  MsgID,
+  MsgNumber,
+  MsgPar1,
+  MsgPar2,
+  MsgPar3,
+  MsgPar4,
+  ChangedOn,
+  ChangedAt,
+  LocalCreatedAt,
+  LocalCreatedBy,
+  LastChangedAt,
+  LocalLastChangedAt,
+  LocalLastChangedBy;
+
+//  // field ( readonly : update )
+//  // Matnr,
+//  // logitem,
+//  // LogLevel;
+
+  update;
+  delete;
+
+  association _Header { with draft; }
+
+  mapping for zdjs_csr_log
+    {
+      CsrID              = CSR_ID;
+      Matnr              = MATNR;
+      LogItem            = LOG_ITEM;
+      LogLevel           = LOG_LEVEL;
+      MsgType            = MSG_TYPE;
+      MsgID              = MSG_ID;
+      MsgNumber          = MSG_NUMBER;
+      MsgText            = MSG_TEXT;
+      RuleID             = RULE_ID;
+      MsgPar1            = MSG_PAR1;
+      MsgPar2            = MSG_PAR2;
+      MsgPar3            = MSG_PAR3;
+      MsgPar4            = MSG_PAR4;
+      ChangedOn          = CHANGED_ON;
+      ChangedAt          = CHANGED_AT;
+      LocalCreatedBy     = LOCAL_CREATED_BY;
+      LocalCreatedAt     = LOCAL_CREATED_AT;
+      LocalLastChangedBy = LOCAL_LAST_CHANGED_BY;
+      LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+      LastChangedAt      = LAST_CHANGED_AT;
+    }
+}

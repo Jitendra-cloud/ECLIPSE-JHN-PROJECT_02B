@@ -1,0 +1,6 @@
+projection;
+strict ( 2 );
+
+define behavior for ZCJS_C_CSR_LOG_ITEM alias DisplayLogI
+{
+}

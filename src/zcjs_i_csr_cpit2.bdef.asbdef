@@ -1,0 +1,27 @@
+unmanaged implementation in class zbp_cjs_i_csr_cpit2 unique;
+strict;
+
+define behavior for ZCJS_I_CSR_CPIT2 alias CSR_Cockpit2
+
+lock master
+authorization master ( instance )
+
+{
+
+  field ( readonly )
+  Matnr,
+  Werks,
+  Csrnr,
+  ChStRequestor,
+  ChStProcessor,
+  CsrHStatus,
+  CsrIStatus;
+
+  static action CreateRequest;
+  action GenerateRequest deep parameter ZCJS_B_CSR_TARGET_STAT result [1] $self;
+  action SimulateChange deep parameter ZCJS_B_CSR_TARGET_STAT result [1] $self;
+  action MassChange deep parameter ZCJS_B_CSR_TARGET_STAT result [1] $self;
+  action ClearResults result [1] $self;
+  // static action DisplayLog;
+
+}

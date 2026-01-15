@@ -1,0 +1,72 @@
+@Metadata.layer: #CORE
+@UI: {
+headerInfo: {
+typeName: 'Part Status Combination',
+typeNamePlural: 'Part Status Combinations'
+}
+}
+annotate entity ZCJS_C_CSR_RXS_DISP with
+{
+  @UI.facet: [
+  {
+  label: 'Part Status Combination',
+  id: 'HeaderData',
+  purpose: #HEADER,
+  type: #FIELDGROUP_REFERENCE,
+  position: 10 ,
+  targetQualifier: 'HeaderData'
+  },
+  {
+  label: 'General Data',
+  id: 'GeneralData',
+  purpose: #STANDARD,
+  type: #FIELDGROUP_REFERENCE,
+  position: 20,
+  targetQualifier: 'GeneralData'
+  }
+  ]
+
+
+  @EndUserText.label: 'Combination Description'
+  @UI.lineItem: [ { position: 20 , importance: #HIGH } ]
+  @UI.fieldGroup: [{ position: 20, qualifier: 'HeaderData' }]
+  ScenarioDescription;
+
+  @EndUserText.label: 'Active'
+  @UI.lineItem: [ { position: 40 , importance: #HIGH } ]
+  @UI.fieldGroup: [{ position: 40, qualifier: 'GeneralData' }]
+  active;
+
+  @EndUserText.label: 'Combination is Active'
+  @UI.selectionField: [{ position: 10 }]
+  @UI.lineItem: [ { position: 50 , importance: #HIGH, cssDefault:{width: '11rem'} } ]
+  @UI.fieldGroup: [{ position: 50, qualifier: 'GeneralData' }]
+  @Consumption.filter.defaultValue: 'X'
+  ScenarioActive;
+
+  @EndUserText.label: 'From Status'
+  @UI.lineItem: [ { position: 80 , importance: #MEDIUM } ]
+  @UI.fieldGroup: [{ position: 80, qualifier: 'GeneralData' }]
+  @Consumption.valueHelpDefinition: [ { entity: { name: 'ZCJS_R_CSR_MMSTA_VH', element: 'mmsta' } }]
+  CurrentStatus;
+
+  @EndUserText.label: 'To Status'
+  @UI.lineItem: [ { position: 90 , importance: #MEDIUM } ]
+  @UI.fieldGroup: [{ position: 90, qualifier: 'GeneralData' }]
+  @Consumption.valueHelpDefinition: [ { entity: { name: 'ZCJS_R_CSR_MMSTA_VH', element: 'mmsta' } }]
+  TargetStatus;
+
+
+  @UI.hidden: true
+  @EndUserText.label: 'From Status'
+  CMStatText;
+  @UI.hidden: true
+  @EndUserText.label: 'To Status'
+  TMStatText;
+
+  @UI.hidden: true
+  RuleUUID;
+
+  @UI.hidden: true
+  LocalLastChangedAt;
+}

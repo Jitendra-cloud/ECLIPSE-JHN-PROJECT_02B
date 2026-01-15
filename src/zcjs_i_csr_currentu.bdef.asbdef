@@ -1,0 +1,8 @@
+unmanaged implementation in class zbp_cjs_i_csr_currentu unique;
+strict ( 2 );
+
+define behavior for ZCJS_I_CSR_CURRENTU alias YUser
+lock master
+authorization master ( instance )
+{
+}

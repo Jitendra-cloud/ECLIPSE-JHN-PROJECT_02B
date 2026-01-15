@@ -1,0 +1,56 @@
+managed implementation in class zbp_cjs_i_csr_auth unique;
+strict ( 2 );
+with draft;
+
+define behavior for zcjs_i_csr_auth alias CSR_Auth
+persistent table zdjs_csr_auth
+draft table zdjs_d_csr_auth
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+
+authorization master ( global )
+{
+
+
+  field ( mandatory : create )
+  Werks,
+  AccessIndicator,
+  Role;
+
+  field ( readonly )
+  LocalCreatedAt,
+  LocalCreatedBy,
+  LastChangedAt,
+  LocalLastChangedAt,
+  LocalLastChangedBy;
+
+  field ( readonly : update )
+  Werks,
+  AccessIndicator,
+  Role;
+
+
+  create;
+  update;
+  delete;
+
+  draft action Edit;
+  draft action Activate;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for zdjs_csr_auth
+    {
+      Werks              = WERKS;
+      AccessIndicator    = ACCESS_INDICATOR;
+      Role               = ROLE;
+      Description        = DESCRIPTION;
+      Active             = ACTIVE;
+      LocalCreatedBy     = LOCAL_CREATED_BY;
+      LocalCreatedAt     = LOCAL_CREATED_AT;
+      LocalLastChangedBy = LOCAL_LAST_CHANGED_BY;
+      LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+      LastChangedAt      = LAST_CHANGED_AT;
+    }
+}

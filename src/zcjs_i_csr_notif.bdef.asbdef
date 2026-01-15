@@ -1,0 +1,52 @@
+managed implementation in class zbp_cjs_i_csr_notif unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZCJS_I_CSR_NOTIF alias CSR_Notification
+persistent table zdjs_csr_notif
+draft table zplm_d_csr_notif
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( global )
+
+{
+  field ( mandatory : create )
+  Notiftype;
+
+  field ( readonly )
+  ID,
+  LocalCreatedAt,
+  LocalCreatedBy,
+  LastChangedAt,
+  LocalLastChangedAt,
+  LocalLastChangedBy;
+
+  field ( numbering : managed )
+  ID;
+
+  field ( readonly : update )
+  Notiftype;
+
+
+  create;
+  update;
+  delete;
+
+  draft action Edit;
+  draft action Activate;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for zdjs_csr_notif
+    {
+      ID                 = ID;
+      Notiftype          = NOTIFTYPE;
+      Status             = STATUS;
+      LocalCreatedBy     = LOCAL_CREATED_BY;
+      LocalCreatedAt     = LOCAL_CREATED_AT;
+      LocalLastChangedBy = LOCAL_LAST_CHANGED_BY;
+      LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+      LastChangedAt      = LAST_CHANGED_AT;
+    }
+}

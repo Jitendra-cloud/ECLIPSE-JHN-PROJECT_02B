@@ -1,0 +1,295 @@
+@Metadata.layer: #CORE
+@UI: {
+headerInfo: {
+typeName: 'Part (Plant-Level)',
+typeNamePlural: 'Parts (Plant-Level)',
+typeImageUrl: 'sap-icon://customize',
+title.value: 'matnr'
+},
+presentationVariant: [{
+sortOrder: [{
+by: 'ongoing_Change',
+direction: #DESC
+}],
+groupBy: [ 'ongoing_Change' ],
+visualizations: [{
+type: #AS_LINEITEM
+}]
+}]
+}
+
+annotate entity ZCJS_C_CSR_CPIT2 with
+{
+  @UI.facet: [
+  {
+  label: 'Part (Plant-Level)',
+  id: 'HeaderData',
+  purpose: #HEADER,
+  type: #FIELDGROUP_REFERENCE,
+  position: 05 ,
+  targetQualifier: 'HeaderData'
+  },{
+  label: 'General Data',
+  id: 'plantInfo',
+  purpose: #STANDARD,
+  type: #FIELDGROUP_REFERENCE,
+  position: 10,
+  targetQualifier: 'plantLevel'
+  },{
+  label: 'Change Status Request',
+  id : 'requestInfo',
+  purpose: #STANDARD,
+  type: #FIELDGROUP_REFERENCE,
+  position: 20,
+  targetQualifier: 'requestLevel'
+  },{
+  label: 'Log Display',
+  id: 'LogData',
+  purpose: #STANDARD,
+  type: #LINEITEM_REFERENCE,
+  position: 20,
+  targetElement: '_LogDisplay'
+  },{
+  label: 'Change Control',
+  id: 'ChangeControl',
+  purpose: #STANDARD,
+  type: #FIELDGROUP_REFERENCE,
+  position: 100 ,
+  targetQualifier: 'ChangeControl'
+  }
+  ]
+
+
+  //---------------------------------------Header Data
+
+  @EndUserText.label: 'Part'
+  @UI.selectionField: [{ position: 10 }]
+  @UI.lineItem: [ { position: 10 , importance: #HIGH } ]
+  @UI.fieldGroup: [{ position: 10, qualifier: 'HeaderData' }]
+  @Consumption.valueHelpDefinition: [ { entity: { name: 'ZCJS_R_CSR_MATERIAL_VH', element: 'materialID' } }]
+  matnr;
+
+
+  @EndUserText.label: 'Part Description'
+  @UI.selectionField: [{ exclude: true }]
+  @UI.lineItem: [{ exclude: true, importance: #LOW }]
+  @UI.fieldGroup: [{ position: 15, qualifier: 'HeaderData' }]
+  MaterialText;
+
+  @EndUserText.label: 'Plant'
+  @UI.selectionField: [{ position: 20 }]
+  @UI.lineItem: [ { position: 20 , importance: #HIGH } ]
+  @UI.fieldGroup: [{ position: 20, qualifier: 'HeaderData' }]
+  @Consumption.valueHelpDefinition: [ { entity: { name: 'ZCJS_R_CSR_PLANT_VH', element: 'werks' } }]
+  werks;
+
+  @EndUserText.label: 'Plant Description'
+  @UI.selectionField: [{ exclude: true }]
+  @UI.lineItem: [{ exclude: true, importance: #LOW }]
+  @UI.fieldGroup: [{ position: 25, qualifier: 'HeaderData' }]
+  PlantText;
+
+
+  //---------------------------------------General Data: Plant-level Information
+
+  @EndUserText.label: 'Current Status'
+  @UI.selectionField: [{ position: 50 }]
+  @UI.lineItem: [ { position: 22 , importance: #HIGH } ]
+  @UI.fieldGroup: [{ position: 22, qualifier: 'plantLevel' }]
+  @Consumption.valueHelpDefinition: [ { entity: { name: 'ZCJS_R_CSR_MMSTA_VH', element: 'mmsta' } }]
+  mmsta;
+
+  @EndUserText.label: 'Target Status'
+  @UI.selectionField: [{ exclude: true }]
+  @UI.lineItem: [ { position: 23 , importance: #HIGH , criticality: 'SimulationResult_Criticality' , criticalityRepresentation: #WITHOUT_ICON } ]
+  @UI.fieldGroup: [{ position: 23, qualifier: 'plantLevel' , criticality: 'SimulationResult_Criticality' , criticalityRepresentation: #WITHOUT_ICON } ]
+  @Consumption.valueHelpDefinition: [ { entity: { name: 'ZCJS_R_CSR_MMSTA_VH', element: 'mmsta' } }]
+  TargetStatus;
+
+  @EndUserText.label: 'System Suggest'
+  @EndUserText.quickInfo: 'System Suggest'
+  @UI.lineItem: [ { position: 24 , importance: #HIGH , criticality: 'SimulationResult_Criticality'} ]
+  @UI.fieldGroup: [{ position: 24, qualifier: 'plantLevel' , criticality: 'SimulationResult_Criticality' }]
+    @Consumption.valueHelpDefinition: [ { entity: { name: 'ZCJS_R_CSR_SYSU_VH', element: 'csr_sysu_ind' } }]
+  SimulationResult;
+
+
+  @UI.hidden: true
+  @EndUserText.label: 'Issues (IDs)'
+  @EndUserText.quickInfo: 'Issues (Technical IDs)'
+  // @UI.selectionField: [{ exclude: true }]
+  // @UI.lineItem: [ { position: 25 , importance: #HIGH } ]
+  // @UI.fieldGroup: [{ position: 25, qualifier: 'plantLevel' , exclude: true }]
+  SimulationIssues;
+
+  @UI.hidden: true
+  @EndUserText.label: 'Number of Issues'
+  // @UI.selectionField: [{ exclude: true }]
+  // @UI.lineItem: [ { position: 26 , importance: #MEDIUM } ]
+  // @UI.fieldGroup: [{ position: 26, qualifier: 'plantLevel' }]
+  Issues_I_Count;
+
+  //---------------------------------------Request Information
+
+  @EndUserText.label: 'Ongoing Change'
+  @EndUserText.quickInfo: 'Ongoing Change'
+  @UI.lineItem: [ { position: 27 , importance: #HIGH } ]
+  @UI.fieldGroup: [{ position: 27, qualifier: 'requestLevel' }]
+  ongoing_Change;
+
+
+
+  @EndUserText.label: 'Request Number'
+  @UI.lineItem: [ { position: 28 , importance: #MEDIUM } ]
+  @UI.fieldGroup: [{ position: 28, qualifier: 'requestLevel' }]
+  @UI.lineItem: [ { label: 'Related Request', type: #WITH_INTENT_BASED_NAVIGATION, semanticObjectAction: 'requestTickets' } ]
+  @UI.fieldGroup: [ { label: 'Related Request', type: #WITH_INTENT_BASED_NAVIGATION, semanticObjectAction: 'requestTickets' } ]
+  @Consumption.semanticObject: 'ChangeRequest'
+  Csrnr;
+
+  @EndUserText.label: 'Request Status'
+  @UI.lineItem: [ { position: 30 , importance: #MEDIUM , criticality: 'CsrHStatusCriticality' } ]
+  @UI.fieldGroup: [{ position: 30, qualifier: 'requestLevel' , criticality: 'CsrHStatusCriticality' }]
+  @Consumption.valueHelpDefinition: [ { entity: { name: 'ZCJS_R_CSR_STAT_H_VH', element: 'csr_h_status' } }]
+  CsrHStatus;
+
+
+
+  @EndUserText.label: 'Item Status'
+  @UI.lineItem: [ { position: 35 , importance: #MEDIUM , criticality: 'CsrIStatusCriticality' } ]
+  @UI.fieldGroup: [{ position: 35, qualifier: 'requestLevel' , criticality: 'CsrIStatusCriticality' }]
+  @Consumption.valueHelpDefinition: [ { entity: { name: 'ZCJS_R_CSR_STAT_I_VH', element: 'csr_i_status' } }]
+  CsrIStatus;
+
+  @EndUserText.label: 'Requestor'
+  @UI.lineItem: [ { position: 40 , importance: #LOW } ]
+  @UI.fieldGroup: [{ position: 40, qualifier: 'requestLevel' }]
+  @Consumption.valueHelpDefinition: [ { entity: { name: 'ZCJS_R_USER_NAME_VH', element: 'UserID' } }]
+  ChStRequestor;
+
+  @EndUserText.label: 'Processor'
+  @UI.lineItem: [ { position: 50 , importance: #LOW } ]
+  @UI.fieldGroup: [{ position: 50, qualifier: 'requestLevel' }]
+  @Consumption.valueHelpDefinition: [ { entity: { name: 'ZCJS_R_USER_NAME_VH', element: 'UserID' } }]
+  ChStProcessor;
+
+  @EndUserText.label: 'Comments'
+  @UI.selectionField: [{exclude: true}]
+  @UI.lineItem: [{exclude: true}]
+  @UI.fieldGroup: [{ position: 60, qualifier: 'plantLevel' }]
+  CsrComments;
+
+
+
+  @UI.hidden: true
+  @EndUserText.label: 'Created by'
+  LocalCreatedBy;
+  @UI.hidden: true
+  @EndUserText.label: 'Created at'
+  LocalCreatedAt;
+  @EndUserText.label: 'Checked by'
+  @UI.selectionField: [{exclude: true}]
+  @UI.lineItem: [{exclude: true}]
+  @UI.fieldGroup: [{ position: 220, qualifier: 'ChangeControl' }]
+  @Consumption.valueHelpDefinition: [{ entity: {name: 'ZCJS_R_USER_NAME_VH' , element: 'UserID' } } ]
+  LocalLastChangedBy;
+  @EndUserText.label: 'Last checked'
+  @UI.selectionField: [{exclude: true}]
+  @UI.lineItem: [{exclude: true}]
+  @UI.fieldGroup: [{ position: 230, qualifier: 'ChangeControl' }]
+  LocalLastChangedAt;
+  @UI.hidden: true
+  @EndUserText.label: 'Created by Name'
+  LocalCreatedByU;
+  @UI.hidden: true
+  @EndUserText.label: 'Last changed by Name'
+  LocalLastChangedByU;
+
+  // Start of rganesa3 changes
+  @EndUserText.label: 'EOP'
+  @UI.lineItem: [ { position: 51 , importance: #LOW } ]
+  zz_eopdate;
+
+  @EndUserText.label: 'SOP'
+  @UI.lineItem: [ { position: 52 , importance: #LOW } ]
+  zz_sopdate;
+
+  @UI.lineItem: [ { position: 53 , importance: #LOW } ]
+  @EndUserText.label: 'Service Liability Date'
+  zz_sld;
+
+  @UI.selectionField: [{ position: 40 }]
+  @UI.lineItem: [ { position: 54 , importance: #LOW } ]
+  @EndUserText.label: 'Original Change Number'
+  zz_orchangenum;
+
+  @UI.selectionField: [{ position: 30 }]
+  @UI.lineItem: [ { position: 55 , importance: #LOW } ]
+  @EndUserText.label: 'Change Number(GBC)'
+  zz_gbccnnumber;
+
+  @UI.lineItem: [ { position: 56 , importance: #LOW } ]
+  @EndUserText.label: 'Procurment Type'
+  proc_type;
+
+  @UI.lineItem: [ { position: 57 , importance: #LOW } ]
+  @EndUserText.label: 'Material Type'
+  mtart;
+
+  @UI.lineItem: [ { position: 58 , importance: #LOW } ]
+  @EndUserText.label: 'Material Cost'
+  stprs;
+  // End of RGANESA3 changes
+
+
+  //-----------------------Actions and hidden fields
+  @UI.lineItem: [ { position: 910, label: 'Create New Status Change', dataAction: 'CreateRequest', type: #FOR_INTENT_BASED_NAVIGATION, semanticObjectAction: 'requestTickets' },
+  { position: 920, label: 'Add to New Request...', dataAction: 'GenerateRequest', invocationGrouping: #CHANGE_SET , type: #FOR_ACTION} ,
+  { position: 930, label: 'Check Rules...', dataAction: 'SimulateChange', invocationGrouping: #CHANGE_SET , type: #FOR_ACTION} ,
+  { position: 940, label: 'Mass Change...', dataAction: 'MassChange', invocationGrouping: #CHANGE_SET , type: #FOR_ACTION} ,
+  // { position: 950, label: 'Display Log', dataAction: 'DisplayLog', type: #FOR_ACTION} ,
+  { position: 960, label: 'Clear Results', dataAction: 'ClearResults', invocationGrouping: #CHANGE_SET , type: #FOR_ACTION}
+  ]
+
+  @UI.hidden: true
+  @EndUserText.label: 'Current Status Desc.'
+  @Consumption.semanticObject: 'ChangeRequest'
+  MStatText;
+
+  @UI.hidden: true
+  @EndUserText.label: 'Target Status Desc.'
+  TMStatText;
+
+  @UI.hidden: true
+  ID;
+
+  @UI.hidden: true
+  SimulationId;
+
+  @UI.hidden: true
+  @EndUserText.label: 'Requestor Name'
+  ChStRequestor_Text;
+
+  @UI.hidden: true
+  @EndUserText.label: 'Processor Name'
+  ChStProcessor_Text;
+
+  @UI.hidden: true
+  @EndUserText.label: 'Request Status Description'
+  CSRHStatus_Text;
+  @UI.hidden: true
+  @EndUserText.label: 'Item Status Description'
+  CSRIStatus_Text;
+
+  @UI.hidden: true
+  CsrHStatusCriticality;
+
+  @UI.hidden: true
+  CsrIStatusCriticality;
+
+  // @UI.hidden: true
+  // TargetStatusCriticality;
+
+  @UI.hidden: true
+  SimulationResult_Criticality;
+}

@@ -1,0 +1,26 @@
+@EndUserText.label: 'Service Definition'
+define service ZJS_SD_CSR_BLK {
+  expose zcjs_c_csr_blk          as CSR_BLOCK;
+  expose ZCJS_C_CSR_AUTH         as CSR_Auth;
+  expose ZCJS_C_CSR_RULE         as CSR_Rule;
+  expose zcjs_c_csr_msg          as CSR_CustomMsg;
+  expose ZCJS_C_CSR_RXS_DISP     as CSR_Rule_Scenario_Disp;
+  expose ZCJS_C_CSR_RXS          as CSR_Rule_Scenario;
+  expose ZCJS_C_CSR_SCEN         as CSR_Scenario;
+  expose ZCJS_C_CURRENTU         as Y_Current_User;
+  expose ZCJS_C_CSR_CPIT2        as CSR_Cockpit;
+  expose zcjs_c_csr_head         as CSRequest_CSR_Head;
+  expose ZCJS_C_CSR_ITEM         as CSR_Item;
+  expose ZCJS_R_CSR_ITEM_DATA    as CSR_Item_Data;
+  expose ZCJS_R_CSR_IN_IND_VH    as CSR_In_Ind_VH;
+  expose ZCJS_R_USER_NAME_VH     as User_VH;
+  expose ZCJS_C_CSR_LOG          as CSR_Log;
+  expose ZCJS_C_CSR_ATTS         as Attachements;
+  expose ZCJS_C_CSR_LOG_ITEM     as DisplayLogI;
+  expose ZCJS_C_CSR_LOG_ITEM_REQ as DisplayLogH;
+  expose ZCJS_C_CSR_NOT_I        as CSR_NotifRecipient;
+  expose ZCJS_C_CSR_NOTIF        as CSR_Notification;
+  expose ZCJS_C_CSR_LOG_ITEM3    as DisplayLogI_C3;
+  expose ZCJS_C_CSR_LOG_ITEM_R3  as DisplayLogI_R3;
+  expose ZCJS_C_CSR_PARAM        as CSR_Parameters;
+}

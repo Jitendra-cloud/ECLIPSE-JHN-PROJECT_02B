@@ -1,0 +1,75 @@
+@Metadata.layer: #CORE
+@UI: {
+headerInfo: {
+typeName: 'Custom Message',
+typeNamePlural: 'Custom Messages'
+}
+}
+annotate entity zcjs_c_csr_msg with
+{
+  @UI.facet: [
+  {
+  label: 'Custom Message',
+  id: 'HeaderData',
+  purpose: #HEADER,
+  type: #FIELDGROUP_REFERENCE,
+  position: 10 ,
+  targetQualifier: 'HeaderData'
+  },
+  {
+  label: 'General Data',
+  id: 'GeneralData',
+  purpose: #STANDARD,
+  type: #FIELDGROUP_REFERENCE,
+  position: 20,
+  targetQualifier: 'GeneralData'
+  }
+  ]
+
+
+  @EndUserText.label: 'Message Type'
+  @UI.lineItem: [ { position: 10 , importance: #HIGH } ]
+  @UI.fieldGroup: [{ position: 10, qualifier: 'HeaderData' , criticality: 'MsgCriticality' , criticalityRepresentation: #WITH_ICON }]
+  @Consumption.valueHelpDefinition: [ { entity: { name: 'ZCJS_R_CSR_MSGTY_VH', element: 'csr_msgty' },
+  additionalBinding: [{ element: 'MsgSimplicity',
+  localConstant: 'X',
+  usage: #FILTER }]
+  }]
+  MsgType;
+
+  @EndUserText.label: 'Message Type Description'
+  @UI.lineItem: [{ exclude: true }]
+  MsgTypeText;
+
+  @EndUserText.label: 'Language'
+  @UI.lineItem: [ { position: 20 , importance: #HIGH } ]
+  @UI.fieldGroup: [{ position: 20, qualifier: 'HeaderData' }]
+  @Consumption.valueHelpDefinition: [ { entity: { name: 'ZCJS_R_LANGUAGE_VH', element: 'LanguageKey' } }]
+  Language;
+
+  @EndUserText.label: 'Language Description'
+  @UI.lineItem: [{ exclude: true }]
+  languageDescription;
+
+  @EndUserText.label: 'Message'
+  @UI.lineItem: [ { position: 30 , importance: #HIGH } ]
+  @UI.fieldGroup: [{ position: 30, qualifier: 'GeneralData' }]
+  @UI.multiLineText: true
+  MsgText;
+
+  @EndUserText.label: 'Active'
+  @UI.lineItem: [ { position: 40 , importance: #HIGH } ]
+  @UI.fieldGroup: [{ position: 40, qualifier: 'GeneralData' }]
+  Active;
+
+  @UI.hidden: true
+  RuleUUID;
+
+  @UI.hidden: true
+  LocalLastChangedAt;
+
+  @UI.hidden: true
+  @EndUserText.label: 'Type'
+  MsgCriticality;
+
+}

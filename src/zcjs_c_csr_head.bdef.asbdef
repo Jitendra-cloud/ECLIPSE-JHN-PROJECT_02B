@@ -1,0 +1,65 @@
+projection;
+strict ( 2 );
+use draft;
+
+define behavior for zcjs_c_csr_head alias CSRequest
+use etag
+
+{
+  use create;
+  use update;
+  use delete;
+
+  use action cancelRequest;
+  use action submitRequest;
+  use action applyChanges;
+  use action checkRules;
+  //  use action assignRequest;
+  use action HoldPORequest;
+//  // use action processRequest;
+
+  use action setOnHold;
+  use action setOpen;
+
+
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+
+  use association _Item { create; with draft; }
+  use association _Attachments { create; with draft; }
+  use association _Log { with draft; }
+}
+
+
+define behavior for ZCJS_C_CSR_ITEM alias CSR_Item
+use etag
+
+{
+  use update;
+  use delete;
+
+  use association _Header { with draft; }
+}
+
+define behavior for ZCJS_C_CSR_ATTS alias Attachments
+use etag
+
+{
+  use update;
+  use delete;
+  use association _CSRequest { with draft; }
+
+}
+
+
+define behavior for ZCJS_C_CSR_LOG alias CSR_Log
+use etag
+
+{
+  use update;
+
+  use association _Header { with draft; }
+}

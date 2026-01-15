@@ -1,0 +1,164 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_MSAG" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <T100A>
+    <ARBGB>ZJS_MSG_GAP33</ARBGB>
+    <MASTERLANG>E</MASTERLANG>
+    <STEXT>Messages</STEXT>
+   </T100A>
+   <T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZJS_MSG_GAP33</ARBGB>
+     <MSGNR>201</MSGNR>
+     <TEXT>You are not authorized for plant &amp;1</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZJS_MSG_GAP33</ARBGB>
+     <MSGNR>202</MSGNR>
+     <TEXT>Request &amp;2 is already created for &amp;1.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZJS_MSG_GAP33</ARBGB>
+     <MSGNR>203</MSGNR>
+     <TEXT>Program error: Missing parameter MAX_ITEMS.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZJS_MSG_GAP33</ARBGB>
+     <MSGNR>204</MSGNR>
+     <TEXT>Request &amp;1 was created.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZJS_MSG_GAP33</ARBGB>
+     <MSGNR>205</MSGNR>
+     <TEXT>&amp;1 assigned to req. &amp;2.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZJS_MSG_GAP33</ARBGB>
+     <MSGNR>206</MSGNR>
+     <TEXT>Choose &quot;Go&quot; to refresh the list.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZJS_MSG_GAP33</ARBGB>
+     <MSGNR>207</MSGNR>
+     <TEXT>Program error: up to 1000 rules are supported.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZJS_MSG_GAP33</ARBGB>
+     <MSGNR>217</MSGNR>
+     <TEXT>Program error: Failed access to configuration parameters.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZJS_MSG_GAP33</ARBGB>
+     <MSGNR>225</MSGNR>
+     <TEXT>No MDS recipients found for plant &amp;1.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZJS_MSG_GAP33</ARBGB>
+     <MSGNR>226</MSGNR>
+     <TEXT>No Purch. Team recipients found for plant &amp;1.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZJS_MSG_GAP33</ARBGB>
+     <MSGNR>227</MSGNR>
+     <TEXT>E-mail address for user &amp;1 not found.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZJS_MSG_GAP33</ARBGB>
+     <MSGNR>251</MSGNR>
+     <TEXT>Program error: DB operation failed.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZJS_MSG_GAP33</ARBGB>
+     <MSGNR>252</MSGNR>
+     <TEXT>Program error: Request Number could not be assigned</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZJS_MSG_GAP33</ARBGB>
+     <MSGNR>253</MSGNR>
+     <TEXT>Rule Analysis performed. Refresh log.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZJS_MSG_GAP33</ARBGB>
+     <MSGNR>268</MSGNR>
+     <TEXT>A notification was generated to MDS for req. &amp;1.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZJS_MSG_GAP33</ARBGB>
+     <MSGNR>269</MSGNR>
+     <TEXT>A notif. was gen. to Pur. Team for req. &amp;1.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZJS_MSG_GAP33</ARBGB>
+     <MSGNR>270</MSGNR>
+     <TEXT>A notif. was gen. to Assignee for req. &amp;1.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZJS_MSG_GAP33</ARBGB>
+     <MSGNR>271</MSGNR>
+     <TEXT>Please go back to list page.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZJS_MSG_GAP33</ARBGB>
+     <MSGNR>273</MSGNR>
+     <TEXT>Request &amp;1 was processed.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZJS_MSG_GAP33</ARBGB>
+     <MSGNR>274</MSGNR>
+     <TEXT>Missing authorization to create the request.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZJS_MSG_GAP33</ARBGB>
+     <MSGNR>275</MSGNR>
+     <TEXT>You are not authorized to create in plant &quot;&amp;1&quot;.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZJS_MSG_GAP33</ARBGB>
+     <MSGNR>285</MSGNR>
+     <TEXT>Parameters synchronized.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZJS_MSG_GAP33</ARBGB>
+     <MSGNR>286</MSGNR>
+     <TEXT>Synchronization error. Try again later.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZJS_MSG_GAP33</ARBGB>
+     <MSGNR>287</MSGNR>
+     <TEXT>Program error: up to 1000 entries are supported.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZJS_MSG_GAP33</ARBGB>
+     <MSGNR>298</MSGNR>
+     <TEXT>Error: Part &amp;1 is not valid for plant &amp;2.</TEXT>
+    </T100>
+   </T100>
+  </asx:values>
+ </asx:abap>
+</abapGit>

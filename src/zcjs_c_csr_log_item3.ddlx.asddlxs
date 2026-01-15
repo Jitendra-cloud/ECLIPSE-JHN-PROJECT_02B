@@ -1,0 +1,171 @@
+@Metadata.layer: #CORE
+@UI: {
+headerInfo: {
+typeName: 'Detail Entry',
+typeNamePlural: 'Detail Entries',
+typeImageUrl: 'sap-icon://detail-less',
+title.value: 'MsgText'
+
+}
+,
+presentationVariant: [{
+sortOrder: [
+{ by: 'LogLevel' ,
+direction: #ASC },
+{ by: 'RuleID' ,
+direction: #ASC },
+{ by: 'LogItem' ,
+direction: #ASC }
+],
+groupBy: [ 'RuleID' ] ,
+visualizations: [{ type: #AS_LINEITEM }]
+}]
+}
+annotate entity ZCJS_C_CSR_LOG_ITEM3 with
+{
+  @UI.facet: [
+  {
+  label: 'Detail Entry',
+  id: 'HeaderData',
+  purpose: #HEADER,
+  type: #FIELDGROUP_REFERENCE,
+  position: 10 ,
+  targetQualifier: 'HeaderData'
+  },{
+  label: 'General Data',
+  id: 'EditableData',
+  purpose: #STANDARD,
+  type: #FIELDGROUP_REFERENCE,
+  position: 20,
+  targetQualifier: 'GeneralData'
+  } ]
+
+
+  @UI.hidden: true
+  @EndUserText.label: 'Material'
+  @UI.fieldGroup: [{ label: 'Material', position: 10, qualifier: 'HeaderData' }]
+  Matnr;
+
+
+  @EndUserText.label: 'Rule'
+  @UI.selectionField: [{ position: 50 }]
+  @UI.lineItem: [ { exclude: true } ] // [ { position: 50 , importance: #LOW } ]
+  @UI.fieldGroup: [{ position: 50, qualifier: 'HeaderData' }]
+  RuleID;
+
+
+
+  @EndUserText.label: 'Level'
+  @UI.selectionField: [{ position: 15 }]
+  @UI.lineItem: [ { exclude: true } ] // [ { position: 15 , importance: #MEDIUM } ]
+  // @UI.fieldGroup: [{ position: 15, qualifier: 'HeaderData' }]
+  LogLevel;
+
+  @EndUserText.label: 'Num.'
+  @UI.selectionField: [{ position: 20 }]
+  @UI.lineItem: [ { position: 20 , importance: #MEDIUM } ]
+  // @UI.fieldGroup: [{ position: 20, qualifier: 'HeaderData' }]
+  LogItem;
+
+
+
+  @EndUserText.label: 'Type'
+  @UI.selectionField: [{ position: 30 }]
+  @UI.lineItem: [ { position: 30 , importance: #HIGH , criticality: 'MsgCriticality', criticalityRepresentation: #WITH_ICON , cssDefault:{width: '6rem'} } ]
+  @UI.fieldGroup: [{ position: 30, qualifier: 'HeaderData' , criticality: 'MsgCriticality' , criticalityRepresentation: #WITH_ICON }]
+  MsgType;
+
+  @EndUserText.label: 'Message'
+  @UI.selectionField: [{ position: 40 }]
+  @UI.lineItem: [ { position: 40 , importance: #HIGH } ]
+  // @UI.fieldGroup: [{ position: 40, qualifier: 'GeneralData' }]
+  MsgText;
+
+  @EndUserText.label: 'Msg. ID'
+  @UI.selectionField: [{ position: 42 }]
+  @UI.lineItem: [ { exclude: true } ] // [ { position: 42 , importance: #LOW } ]
+  @UI.fieldGroup: [{ label: 'Message ID', position: 42, qualifier: 'GeneralData' }]
+  MsgID;
+
+  @EndUserText.label: 'Msg. num.'
+  @UI.selectionField: [{ position: 44 }]
+  @UI.lineItem: [ { exclude: true } ] // [ { position: 44 , importance: #LOW } ]
+  @UI.fieldGroup: [{ label: 'Message Number', position: 44, qualifier: 'GeneralData' }]
+  MsgNumber;
+
+  @EndUserText.label: 'Parameter 1'
+  @UI.selectionField: [{ position: 60 }]
+  @UI.lineItem: [ { position: 60 , importance: #LOW, cssDefault:{width: '8rem'} } ]
+  @UI.fieldGroup: [{ position: 60, qualifier: 'GeneralData' }]
+  MsgPar1;
+
+  @EndUserText.label: 'Parameter 2'
+  @UI.selectionField: [{ position: 70 }]
+  @UI.lineItem: [ { position: 70 , importance: #LOW, cssDefault:{width: '8rem'} } ]
+  @UI.fieldGroup: [{ position: 70, qualifier: 'GeneralData' }]
+  MsgPar2;
+
+  @EndUserText.label: 'Parameter 3'
+  @UI.selectionField: [{ position: 80 }]
+  @UI.lineItem: [ { position: 80 , importance: #LOW, cssDefault:{width: '8rem'} } ]
+  @UI.fieldGroup: [{ position: 80, qualifier: 'GeneralData' }]
+  MsgPar3;
+
+  @EndUserText.label: 'Parameter 4'
+  @UI.selectionField: [{ position: 90 }]
+  @UI.lineItem: [ { position: 90 , importance: #LOW, cssDefault:{width: '8rem'} } ]
+  @UI.fieldGroup: [{ position: 90, qualifier: 'GeneralData' }]
+  MsgPar4;
+
+
+  /*optional*/
+  @EndUserText.label: 'Request'
+  Csrnr;
+  @EndUserText.label: 'Plant'
+  Werks;
+  @EndUserText.label: 'Rule Type'
+  RuleType;
+
+
+
+  @EndUserText.label: 'Date'
+  ChangedOn;
+
+  @EndUserText.label: 'Time'
+  ChangedAt;
+
+
+  @EndUserText.label: 'Created by'
+  LocalCreatedBy;
+  @EndUserText.label: 'Created at'
+  LocalCreatedAt;
+  @EndUserText.label: 'Last changed by'
+  LocalLastChangedBy;
+  @EndUserText.label: 'Last changed at'
+  LocalLastChangedAt;
+
+
+  /*hidden*/
+  @UI.hidden: true
+  CsrID;
+
+  @UI.hidden: true
+  @EndUserText.label: 'Material'
+  MaterialText;
+
+  @UI.hidden: true
+  @EndUserText.label: 'Rule'
+  RuleText;
+
+  @UI.hidden: true
+  @EndUserText.label: 'Type'
+  MsgTypeText;
+
+  @UI.hidden: true
+  @EndUserText.label: 'Criticality'
+  MsgCriticality;
+
+  @UI.hidden: true
+  LastChangedAt;
+
+}

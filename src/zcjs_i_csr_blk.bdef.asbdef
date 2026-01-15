@@ -1,0 +1,75 @@
+managed implementation in class zbp_cjs_i_csr_blk unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZCJS_I_CSR_BLK alias CSR_SO_Block
+persistent table zdjs_csr_blk
+draft table zdjs_d_csr_blk
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+
+authorization master ( global )
+
+{
+
+  field ( mandatory : create )
+  Mmsta,
+  Werks;
+
+  field ( readonly )
+  AllPlantsFlag,
+  LocalCreatedAt,
+  LocalCreatedBy,
+  LastChangedAt,
+  LocalLastChangedAt,
+  LocalLastChangedBy;
+
+  field ( readonly : update )
+  Mmsta,
+  Werks;
+
+
+  create;
+  update;
+  delete;
+
+  draft action Edit;
+  draft action Activate;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for zdjs_csr_blk
+    {
+      Mmsta              = MMSTA;
+      Werks              = WERKS;
+      Inquiry            = INQUIRY;
+      Quotation          = QUOTATION;
+      SalesOrder         = SALESORDER;
+      ProdProposal       = PRODPROPOSAL;
+      SchedulingAgr      = SCHEDULINGAGR;
+      SchedulingAgrESA   = SCHEDULINGAGRESA;
+      ValueContract      = VALUECONTRACT;
+      Contract           = CONTRACT;
+      Returns            = RETURNS;
+      OrderWOCharge      = ORDERWOCHARGE;
+      FreeDelivery       = FREEDELIVERY;
+      CreditMemoRequest  = CREDITMEMOREQUEST;
+      DebitMemoReques    = DEBITMEMOREQUES;
+      CreditMemo         = CREDITMEMO;
+      DebitMemo          = DEBITMEMO;
+      IndReqtsPlan       = INDREQTSPLAN;
+      AdditionalLogic1   = ADDITIONALLOGIC1;
+      AdditionalLogic2   = ADDITIONALLOGIC2;
+      AllDocsFlag        = ALL_DOCS_FLAG;
+      AllPlantsFlag      = ALL_PLANTS_FLAG;
+      BlockedInd         = BLOCKED_IND;
+      Active             = ACTIVE;
+      CsrComments        = CSR_COMMENTS;
+      LocalCreatedBy     = LOCAL_CREATED_BY;
+      LocalCreatedAt     = LOCAL_CREATED_AT;
+      LocalLastChangedBy = LOCAL_LAST_CHANGED_BY;
+      LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+      LastChangedAt      = LAST_CHANGED_AT;
+    }
+}

@@ -1,0 +1,45 @@
+@Metadata.layer: #CORE
+@UI: {
+headerInfo: {
+typeName: 'Attachment',
+typeNamePlural: 'Attachments',
+typeImageUrl: 'sap-icon://attachment',
+title.value: 'AttComments'
+
+}
+}
+annotate entity ZCJS_C_CSR_ATTS with
+{
+  @UI.facet: [
+  {
+  label: 'Attachment',
+  id: 'HeaderData',
+  purpose: #HEADER,
+  type: #FIELDGROUP_REFERENCE,
+  position: 10 ,
+  targetQualifier: 'HeaderData'
+  }
+  ]
+
+  @EndUserText.label: 'Description'
+  @UI.lineItem: [ { position: 10 , importance: #HIGH } ]
+  @UI.fieldGroup: [{ position: 10, qualifier: 'HeaderData' }]
+  @UI.multiLineText: true
+  AttComments;
+  @EndUserText.label: 'Attachment'
+  @UI.lineItem: [ { position: 20 , importance: #HIGH } ]
+  @UI.fieldGroup: [{ position: 20, qualifier: 'HeaderData' }]
+  Attachment;
+  @UI.hidden: true
+  @EndUserText.label: 'Mime Type'
+  Mimetype;
+  @UI.hidden: true
+  @EndUserText.label: 'File Name'
+  Filename;
+  @UI.hidden: true
+  AttachId;
+  @UI.hidden: true
+  CsrId;
+  @UI.hidden: true
+  LocalLastChangedAt;
+}

@@ -1,0 +1,53 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+typeName: 'Current User Profile' ,
+typeNamePlural: 'Current User Profiles',
+typeImageUrl: 'sap-icon://account',
+title.value: 'AccessIndicator_Text'
+}
+annotate entity ZCJS_C_CURRENTU with
+{
+  @UI.facet: [
+  {
+  label: 'Current User Profile',
+  id: 'HeaderData',
+  purpose: #HEADER,
+  type: #FIELDGROUP_REFERENCE,
+  position: 10,
+  targetQualifier: 'HeaderData'
+  }
+  ]
+
+
+  @EndUserText.label: 'Plant'
+  @UI.selectionField: [{exclude: true}]
+  @Consumption.filter.hidden: true
+  @UI.lineItem: [ { position: 10 , importance: #HIGH } ]
+  @UI.fieldGroup: [{ position: 10, qualifier: 'HeaderData' }]
+  Werks;
+  @EndUserText.label: 'Profile'
+  @UI.selectionField: [{exclude: true}]
+  @Consumption.filter.hidden: true
+  @UI.lineItem: [ { position: 20 , importance: #HIGH } ]
+  @UI.fieldGroup: [{ position: 20, qualifier: 'HeaderData' }]
+  AccessIndicator;
+  @EndUserText.label: 'Role'
+  @UI.selectionField: [{exclude: true}]
+  @Consumption.filter.hidden: true
+  @UI.lineItem: [ { position: 30 , importance: #HIGH } ]
+  @UI.fieldGroup: [{ position: 30, qualifier: 'HeaderData' }]
+  Role;
+
+  @EndUserText.label: 'Profile Description'
+  @UI.selectionField: [{exclude: true}]
+  @Consumption.filter.hidden: true
+  @UI.lineItem: [{exclude: true}]
+  AccessIndicator_Text;
+
+  @UI.hidden: true
+  @EndUserText.label: 'Plant Description'
+  PlantText;
+  @UI.hidden: true
+  @EndUserText.label: 'Role Description'
+  Role_Text;
+}

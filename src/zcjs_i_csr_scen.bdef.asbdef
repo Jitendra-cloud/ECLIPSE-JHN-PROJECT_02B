@@ -1,0 +1,61 @@
+managed implementation in class zbp_cjs_i_csr_scen unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZCJS_I_CSR_SCEN alias CSR_Scenario
+persistent table zdjs_csr_scen
+draft table zdjs_d_csr_scen
+
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( global )
+
+{
+  field ( mandatory : create )
+  CurrentStatus,
+  TargetStatus,
+  Description;
+
+  field ( readonly )
+  LocalCreatedAt,
+  LocalCreatedBy,
+  LastChangedAt,
+  LocalLastChangedAt,
+  LocalLastChangedBy;
+
+  field ( readonly : update )
+  CurrentStatus,
+  TargetStatus;
+
+  field ( features : instance ) Automatic, TimeFrom, TimeTo;
+
+  create;
+  update;
+  delete;
+
+  draft action Edit;
+  draft action Activate;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+
+  determination generateRules on save { create; }
+  determination deleteRules on save { delete; }
+
+  mapping for zdjs_csr_scen // mapping for yplm_a_csr_scen
+    {
+      CurrentStatus      = CURRENT_STATUS;
+      TargetStatus       = TARGET_STATUS;
+      Description        = DESCRIPTION;
+      Active             = ACTIVE;
+      Automatic          = AUTOMATIC;
+      TimeFrom           = TIME_FROM;
+      TimeTo             = TIME_TO;
+      Deep               = DEEP;
+      LocalCreatedBy     = LOCAL_CREATED_BY;
+      LocalCreatedAt     = LOCAL_CREATED_AT;
+      LocalLastChangedBy = LOCAL_LAST_CHANGED_BY;
+      LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+      LastChangedAt      = LAST_CHANGED_AT;
+    }
+}

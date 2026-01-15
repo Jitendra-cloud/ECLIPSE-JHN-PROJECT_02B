@@ -1,0 +1,311 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+typeName: 'Part Status Change Request',
+typeNamePlural: 'Part Status Change Requests',
+typeImageUrl: 'sap-icon://order-status',
+title.value: 'Csrnr'
+}
+annotate entity zcjs_c_csr_head with
+{
+  @UI.facet: [
+  {
+  label: 'Part Status Change Request',
+  id: 'HeaderData',
+  purpose: #HEADER,
+  type: #FIELDGROUP_REFERENCE,
+  position: 05 ,
+  targetQualifier: 'HeaderData'
+  },{
+  label: 'General Data',
+  id: 'GeneralDataContainer',
+  type: #COLLECTION ,
+  position: 10,
+  targetQualifier: 'GeneralDataContainer'
+  },{
+  label: 'General Data',
+  id: 'GeneralData',
+  parentId: 'GeneralDataContainer',
+  purpose: #STANDARD,
+  type: #FIELDGROUP_REFERENCE,
+  position: 10 ,
+  targetQualifier: 'GeneralData'
+  },{
+  label: 'Status',
+  id: 'StatusData',
+  parentId: 'GeneralDataContainer',
+  purpose: #STANDARD,
+  type: #FIELDGROUP_REFERENCE,
+  position: 20,
+  targetQualifier: 'StatusData'
+  },{
+  label: 'Part List',
+  id: 'Item',
+  purpose: #STANDARD,
+  type: #LINEITEM_REFERENCE,
+  position: 30,
+  targetElement: '_Item'
+  },{
+  label: 'Attachments',
+  id: 'Attachments',
+  purpose: #STANDARD,
+  type: #LINEITEM_REFERENCE,
+  position: 40,
+  targetElement: '_Attachments'
+  },{
+  label: 'Log Display',
+  id: 'Log',
+  purpose: #STANDARD,
+  type: #LINEITEM_REFERENCE,
+  position: 50,
+  targetElement: '_LogDisplay'
+  },{
+  label: 'Notif. MDS',
+  id: 'NotifMContainer',
+  type: #COLLECTION ,
+  position: 60,
+  targetQualifier: 'NotifMContainer'
+  , hidden: #(Visibility_M)
+
+  },{
+  label: 'Notification to Master Data Team',
+  id: 'NotifMData',
+  parentId: 'NotifMContainer',
+  purpose: #STANDARD,
+  type: #FIELDGROUP_REFERENCE,
+  position: 10 ,
+  targetQualifier: 'NotifMData'
+  },{
+  id: 'NotifMData_i',
+  parentId: 'NotifMContainer',
+  purpose: #STANDARD,
+  type: #LINEITEM_REFERENCE,
+  position: 20,
+  targetElement: '_NotifMDT._Recipients'
+  },{
+  label: 'Notif. Assignee',
+  id: 'NotifAContainer',
+  type: #COLLECTION ,
+  position: 70,
+  targetQualifier: 'NotifAContainer'
+  , hidden: #(Visibility_A)
+  },{
+  label: 'Notification to Assignee',
+  id: 'NotifAData',
+  parentId: 'NotifAContainer',
+  purpose: #STANDARD,
+  type: #FIELDGROUP_REFERENCE,
+  position: 10 ,
+  targetQualifier: 'NotifAData'
+  },{
+  id: 'NotifAData_i',
+  parentId: 'NotifAContainer',
+  purpose: #STANDARD,
+  type: #LINEITEM_REFERENCE,
+  position: 20,
+  targetElement: '_NotifASG._Recipients'
+  },{
+  label: 'Notif. Purchasing',
+  id: 'NotifPContainer',
+  type: #COLLECTION ,
+  position: 80,
+  targetQualifier: 'NotifPContainer'
+  , hidden: #(Visibility_P)
+  },{
+  label: 'Notification to Purchasing Team',
+  id: 'NotifPData',
+  parentId: 'NotifPContainer',
+  purpose: #STANDARD,
+  type: #FIELDGROUP_REFERENCE,
+  position: 10 ,
+  targetQualifier: 'NotifPData'
+  },{
+  id: 'NotifPData_i',
+  parentId: 'NotifPContainer',
+  purpose: #STANDARD,
+  type: #LINEITEM_REFERENCE,
+  position: 20,
+  targetElement: '_NotifPUR._Recipients'
+  },{
+  label: 'Change Control',
+  id: 'ChangeControl',
+  purpose: #STANDARD,
+  type: #FIELDGROUP_REFERENCE,
+  position: 100 ,
+  targetQualifier: 'ChangeControl'
+  }
+  ]
+
+
+
+
+
+  //---------------------------------------Header Data
+  @EndUserText.label: 'Request Number'
+  @UI.selectionField: [{ position: 10 }]
+  @UI.lineItem: [ { position: 15 , importance: #HIGH } ]
+  @UI.fieldGroup: [{ position: 10, qualifier: 'HeaderData' }]
+  Csrnr;
+
+  @EndUserText.label: 'Issues'
+  @UI.selectionField: [{ exclude: true }]
+  @UI.lineItem: [ { position: 35 , importance: #HIGH, cssDefault:{width: '8rem'} } ]
+  @UI.fieldGroup: [{ position: 15, qualifier: 'HeaderData' , exclude: true }]
+  Issues;
+
+  @UI.hidden: true
+  @EndUserText.label: 'Number of Issues'
+  Issues_H_Count;
+
+  //---------------------------------------General Data
+
+
+  @EndUserText.label: 'Plant'
+  @UI.selectionField: [{ position: 20 }]
+  @UI.lineItem: [ { position: 25 , importance: #HIGH } ]
+  @UI.fieldGroup: [{ position: 20, qualifier: 'GeneralData' }]
+  @Consumption.valueHelpDefinition: [ { entity: { name: 'ZCJS_R_CSR_PLANT_VH', element: 'werks' } }]
+  Werks;
+
+
+  @EndUserText.label: 'Comments'
+  @UI.selectionField: [ { exclude: true } ]
+  @UI.lineItem: [{exclude: true}]
+  @UI.fieldGroup: [{ position: 30, qualifier: 'GeneralData' }]
+  @UI.multiLineText: true
+  CsrComments;
+
+  //---------------------------------------Status Data
+
+  @EndUserText.label: 'Request Status'
+  @UI.selectionField: [{ position: 40 }]
+  @UI.lineItem: [ { position: 75 , importance: #MEDIUM , cssDefault:{width: '8rem'} } ]
+  @UI.fieldGroup: [{ position: 40, qualifier: 'StatusData' } ]
+  @Consumption.valueHelpDefinition: [ { entity: { name: 'ZCJS_R_CSR_STAT_H_VH', element: 'csr_h_status' } }]
+  CsrHStatus;
+
+
+  @EndUserText.label: 'Initiated'
+  @UI.selectionField: [{ position: 50 }]
+  @UI.lineItem: [{exclude: true}]
+  @UI.fieldGroup: [{ position: 50, qualifier: 'StatusData' } ]
+  @Consumption.valueHelpDefinition: [ { entity: { name: 'ZCJS_R_CSR_IN_IND_VH', element: 'InitIndicator' } }]
+  InitIndicator;
+
+
+  @EndUserText.label: 'Processing Mode'
+  @UI.selectionField: [{ position: 60 }]
+  @UI.lineItem: [{exclude: true}]
+  @UI.fieldGroup: [{ position: 60, qualifier: 'StatusData' }]
+  @Consumption.valueHelpDefinition: [ { entity: { name: 'ZCJS_R_CSR_EX_IND_VH', element: 'ModeIndicator' } }]
+  ModeIndicator;
+
+
+  @EndUserText.label: 'Assignee'
+  @UI.selectionField: [{ position: 70 }]
+  @UI.lineItem: [ { position: 65 , importance: #MEDIUM } ]
+  @UI.fieldGroup: [{ position: 70, qualifier: 'StatusData' }]
+  @Consumption.valueHelpDefinition: [{ entity: {name: 'ZCJS_R_CSR_ASSIG_VH' , element: 'UserID' } ,
+  additionalBinding: [{ localElement: 'Werks', element: 'Werks', usage: #FILTER } ] } ]
+  Assignee;
+
+
+  @EndUserText.label: 'Created by'
+  @UI.selectionField: [{ exclude: true }]
+  @UI.lineItem: [ { position: 45 , importance: #LOW } ]
+  @UI.fieldGroup: [{ position: 200, qualifier: 'ChangeControl' }]
+  @Consumption.valueHelpDefinition: [{ entity: {name: 'ZCJS_R_USER_NAME_VH' , element: 'UserID' } } ]
+  LocalCreatedBy;
+  @EndUserText.label: 'Created at'
+  @UI.selectionField: [{ exclude: true }]
+  @UI.lineItem: [ { position: 55 , importance: #LOW } ]
+  @UI.fieldGroup: [{ position: 210, qualifier: 'ChangeControl' }]
+  LocalCreatedAt;
+  @EndUserText.label: 'Last changed by'
+  @UI.selectionField: [{ exclude: true }]
+  @UI.lineItem: [{ exclude: true }]
+  @UI.fieldGroup: [{ position: 220, qualifier: 'ChangeControl' }]
+  @Consumption.valueHelpDefinition: [{ entity: {name: 'ZCJS_R_USER_NAME_VH' , element: 'UserID' } } ]
+  LocalLastChangedBy;
+  @EndUserText.label: 'Last changed at'
+  @UI.selectionField: [{ exclude: true }]
+  @UI.lineItem: [{ exclude: true }]
+  @UI.fieldGroup: [{ position: 230, qualifier: 'ChangeControl' }]
+  LocalLastChangedAt;
+  @UI.hidden: true
+  @EndUserText.label: 'Created by Name'
+  LocalCreatedByU;
+  @UI.hidden: true
+  @EndUserText.label: 'Last changed by Name'
+  LocalLastChangedByU;
+
+
+
+  @EndUserText.label: 'Status Notification MDS'
+  @UI.fieldGroup: [{ position: 50, qualifier: 'NotifMData' }]
+  NotifMDTStatus;
+
+  @EndUserText.label: 'Status Notification Assignee'
+  @UI.fieldGroup: [{ position: 50, qualifier: 'NotifAData' }]
+  NotifASGStatus;
+
+  @EndUserText.label: 'Status Notification Purchasing Area'
+  @UI.fieldGroup: [{ position: 50, qualifier: 'NotifPData' }]
+  NotifPURStatus;
+
+  @EndUserText.label: 'Assignee Name'
+  UserID_Text;
+  @EndUserText.label: 'Assignee User'
+  AssigneeUser;
+
+
+
+  @UI.hidden: true
+  @UI.identification: [ { position: 910, label: 'Submit', dataAction: 'submitRequest', type: #FOR_ACTION}
+  ,{ position: 920, label: 'Assign...', dataAction: 'AssignRequest', type: #FOR_ACTION}
+  ,{ position: 930, label: 'Check Rules', dataAction: 'checkRules', type: #FOR_ACTION}
+  ,{ position: 932, label: 'Hold', dataAction: 'setOnHold', type: #FOR_ACTION}
+  ,{ position: 934, label: 'Open', dataAction: 'setOpen', type: #FOR_ACTION}
+  // ,{ position: 940, label: 'Process...', dataAction: 'processRequest', type: #FOR_ACTION}
+  ,{ position: 945, label: 'Apply Changes', dataAction: 'applyChanges', type: #FOR_ACTION}
+  // ,{ position: 950, label: 'Send Notification PO', dataAction: 'HoldPORequest', type: #FOR_ACTION}
+  ,{ position: 960, label: 'Cancel', dataAction: 'cancelRequest', type: #FOR_ACTION , criticality: 'Critical_Red', criticalityRepresentation: #WITHOUT_ICON }
+
+  ]
+  ID;
+
+  @UI.hidden: true
+  InitIndicator_Text;
+
+  @UI.hidden: true
+  ModeIndicator_Text;
+
+  @UI.hidden: true
+  @EndUserText.label: 'Plant Name'
+  PlantText;
+
+  @UI.hidden: true
+  CSRHStatus_Text;
+
+
+  @UI.hidden: true
+  NotifMDTStatus_Text;
+  @UI.hidden: true
+  NotifASGStatus_Text;
+  @UI.hidden: true
+  NotifPURStatus_Text;
+
+
+  @UI.hidden: true
+  Visibility_M;
+  @UI.hidden: true
+  Visibility_A;
+  @UI.hidden: true
+  Visibility_P;
+
+  @UI.hidden: true
+  Critical_Red;
+  @UI.hidden: true
+  Critical_Yellow;
+  @UI.hidden: true
+  Critical_Green;
+}

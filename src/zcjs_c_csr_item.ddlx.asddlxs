@@ -1,0 +1,118 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+typeName: 'Change Status Request Item' ,
+typeNamePlural: 'Change Status Request Items',
+typeImageUrl: 'sap-icon://product',
+title.value: 'Matnr'
+}
+annotate entity ZCJS_C_CSR_ITEM with
+{
+  @UI.facet: [
+  {
+  label: 'Change Status Request Item',
+  id: 'HeaderData',
+  purpose: #HEADER,
+  type: #FIELDGROUP_REFERENCE,
+  position: 10 ,
+  targetQualifier: 'HeaderData'
+  },
+  {
+  label: 'General Data',
+  id: 'EditableData',
+  purpose: #STANDARD,
+  type: #FIELDGROUP_REFERENCE,
+  position: 20,
+  targetQualifier: 'GeneralData'
+  }
+  ]
+
+
+  @EndUserText.label: 'Request Number'
+  @UI.selectionField: [{ position: 05 }]
+  @UI.fieldGroup: [{ position: 05, qualifier: 'HeaderData' }]
+  Csrnr;
+
+  @EndUserText.label: 'Material'
+  @UI.selectionField: [{ position: 10 }]
+  @UI.lineItem: [ { position: 10 , importance: #HIGH } ]
+  @UI.fieldGroup: [{ position: 10, qualifier: 'HeaderData' }]
+    @Consumption.valueHelpDefinition: [ { entity: { name: 'ZCJS_R_CSR_MATERIAL_PLANT_VH', element: 'materialID' },
+    additionalBinding: [{ element: 'PlantID' , localElement: 'Plant', usage: #FILTER }] }]
+  Matnr;
+
+
+  @EndUserText.label: 'Plant'
+  @UI.lineItem: [ { hidden: true } ]
+  @UI.fieldGroup: [{ position: 08, qualifier: 'HeaderData' }]
+  Plant;
+
+  @EndUserText.label: 'Current Status'
+  @UI.selectionField: [{ position: 20 }]
+  @UI.lineItem: [ { position: 20 , importance: #HIGH } ]
+  @UI.fieldGroup: [{ position: 20, qualifier: 'HeaderData' }]
+  @Consumption.valueHelpDefinition: [ { entity: { name: 'ZCJS_R_CSR_MMSTA_VH', element: 'mmsta' } }]
+  CurrentStatus;
+
+  @EndUserText.label: 'Target Status'
+  @UI.selectionField: [{ position: 30 }]
+  @UI.lineItem: [ { position: 30 , importance: #HIGH , criticality: 'SimulationResult_Criticality' , criticalityRepresentation: #WITHOUT_ICON } ]
+  @UI.fieldGroup: [{ position: 30, qualifier: 'HeaderData' , criticality: 'SimulationResult_Criticality' , criticalityRepresentation: #WITHOUT_ICON } ]
+  @Consumption.valueHelpDefinition: [ { entity: { name: 'ZCJS_R_CSR_MMSTA_VH', element: 'mmsta' } }]
+  TargetStatus;
+
+
+  @EndUserText.label: 'System Suggest'
+  @EndUserText.quickInfo: 'System Suggest'
+  @UI.selectionField: [{ exclude: true }]
+  @UI.lineItem: [ { position: 40 , importance: #MEDIUM , criticality: 'SimulationResult_Criticality' } ]
+  @UI.fieldGroup: [{ position: 40, qualifier: 'GeneralData' , criticality: 'SimulationResult_Criticality' }]
+  SimulationResult;
+
+  @UI.hidden: true
+  @EndUserText.label: 'Issues'
+  @EndUserText.quickInfo: 'Issues'
+  SimulationIssues;
+
+
+  @UI.hidden: true
+  @EndUserText.label: 'Number of Issues'
+  Issues_I_Count;
+
+  @EndUserText.label: 'Item Status'
+  @UI.selectionField: [{ exclude: true }]
+  @UI.lineItem: [ { position: 45 , importance: #HIGH, cssDefault:{width: '9rem'} } ]
+  @UI.fieldGroup: [{ position: 45, qualifier: 'GeneralData' }]
+//    @Consumption.valueHelpDefinition: [ { entity: { name: 'ZCJS_R_CSR_STAT_I_USER_VH', element: 'csr_i_status' } }]
+  CsrIStatus;
+
+  @EndUserText.label: 'Comments'
+  @UI.selectionField: [{exclude: true}]
+  @UI.lineItem: [ { position: 50 , importance: #LOW } ]
+  @UI.fieldGroup: [{ position: 50, qualifier: 'GeneralData' }]
+  @UI.multiLineText: true
+  CsrComments;
+
+  @EndUserText.label: 'Material Description'
+  @UI.fieldGroup: [{ position: 12, qualifier: 'HeaderData' }]
+  MaterialText;
+
+
+  @UI.hidden: true
+  CsrID;
+
+
+  @UI.hidden: true
+  CMStatText;
+  @UI.hidden: true
+  TMStatText;
+  @UI.hidden: true
+  CSRIStatus_Text;
+
+  @UI.hidden: true
+  LocalLastChangedAt;
+
+  @UI.hidden: true
+  SimulationResult_Criticality;
+
+
+}

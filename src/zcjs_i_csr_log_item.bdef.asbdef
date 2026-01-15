@@ -1,0 +1,32 @@
+unmanaged implementation in class zbp_cjs_i_csr_log_item unique;
+strict ( 2 );
+
+
+define behavior for ZCJS_I_CSR_LOG_ITEM alias DisplayLog
+
+lock master
+authorization master ( instance )
+{
+
+  field ( readonly )
+  CsrID,
+  Matnr,
+  LogItem,
+  LogLevel,
+  MsgType,
+  MsgID,
+  MsgNumber,
+  MsgText,
+  RuleID,
+  MsgPar1,
+  MsgPar2,
+  MsgPar3,
+  MsgPar4,
+  ChangedOn,
+  ChangedAt,
+  LocalCreatedBy,
+  LocalCreatedAt,
+  LocalLastChangedBy,
+  LocalLastChangedAt,
+  LastChangedAt;
+}

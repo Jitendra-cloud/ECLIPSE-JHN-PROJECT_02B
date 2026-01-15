@@ -1,0 +1,9 @@
+CLASS zbp_cjs_i_csr_cpit2 DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zcjs_i_csr_cpit2.
+protected section.
+private section.
+ENDCLASS.
+
+
+
+CLASS ZBP_CJS_I_CSR_CPIT2 IMPLEMENTATION.
+ENDCLASS.
